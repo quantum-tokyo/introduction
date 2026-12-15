@@ -151,6 +151,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -400,7 +404,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -416,6 +422,21 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">概要</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">試験</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">授与されるバッジ</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#credly">Credly</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -427,12 +448,51 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>量子エラー訂正の基礎<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>Foundations of quantum error correction</p>
+<p><a class="reference external" href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction">Foundations of quantum error correction</a></p>
+<p><strong>量子エラー訂正</strong></p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="correcting-quantum-errors/introduction_ja.html"><span class="std std-doc">はじめに</span></a></p></li>
+<li><p><a class="reference internal" href="correcting-quantum-errors/repetition-codes_ja.html"><span class="std std-doc">反復符号</span></a></p></li>
+<li><p><a class="reference internal" href="correcting-quantum-errors/shor-code_ja.html"><span class="std std-doc">9量子ビットのShor符号</span></a></p></li>
+<li><p><a class="reference internal" href="correcting-quantum-errors/discretization-of-errors_ja.html"><span class="std std-doc">エラーの離散化</span></a></p></li>
+</ol>
+<p><strong>スタビライザー形式</strong></p>
+<p><strong>量子符号構築</strong></p>
+<p><strong>FTQC</strong></p>
+<hr class="docutils" />
+<section id="id2">
+<h2>概要<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p><img alt="&quot;ヒーロー画像&quot;" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/hero.avif?dpl=0-1-1564-441682db9945" /></p>
+<p><em>量子誤り訂正の基礎</em> へようこそ。これは、次のコースからなる <em>量子情報と量子計算の理解</em> シリーズの4番目のコースです。</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="correcting_quantum_errors_ja.html"><span class="std std-doc">量子エラーの訂正</span></a></p></li>
-<li><p><a class="reference internal" href="#"><span class="xref myst">スタビライザー形式</span></a></p></li>
-<li><p><a class="reference internal" href="#"><span class="xref myst">量子符号構築</span></a></p></li>
+<li><p><a class="reference internal" href="../basics/basics-of-quantum-information-ja.html"><span class="std std-doc">量子情報の基礎</span></a></p></li>
+<li><p><a class="reference external" href="https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms">量子アルゴリズムの基礎</a></p></li>
+<li><p><a class="reference internal" href="../general-formation-of-quantum-information/general-formation-of-quantum-information-ja.html"><span class="std std-doc">量子情報の一般的定式化</span></a></p></li>
+<li><p>量子誤り訂正の基礎（このコース）</p></li>
 </ul>
+<p>このコースは量子誤り訂正を扱い、基礎的な概念に焦点を当てています。
+まず、量子誤り訂正符号とは何か、そしてそれがどのように機能するかを説明します。
+次に、エラーの離散化という現象、量子誤り訂正符号を記述するためのスタビライザー形式、
+Calderbank–Shor–Steane（CSS）符号、そしてトーリック符号や表面符号を含む量子誤り訂正符号の
+いくつかの重要な例へと進みます。
+また、誤り訂正された量子情報の上で量子計算を行う、フォールトトレラント量子計算についても
+説明します。</p>
+<p>このコースは、コンピューター科学、物理学、工学、数学などの分野の学生、専門家、愛好家で、
+量子情報と量子計算の理論的基礎についての知識を得たいと考えている方を対象としています。</p>
+<section id="id3">
+<h3>試験<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>量子誤り訂正の基礎のバッジを取得するには、IBM® Trainingで試験を受けてください。この試験は、このコースのレッスンを読んだあとに受けることを想定しています。試験に合格すると、バッジを取得したことがCredlyから通知されます。</p>
+<p><a class="reference external" href="https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/exam">試験</a></p>
+</section>
+<section id="id4">
+<h3>授与されるバッジ<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p><img alt="&quot;授与されるバッジの画像&quot;" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/badge.avif?dpl=0-1-1564-441682db9945" /></p>
+<section id="credly">
+<h4>Credly<a class="headerlink" href="#credly" title="Link to this heading">#</a></h4>
+<p>お知らせ：IBMは、IBM Digital Badgeプログラムの運営を支援するため、IBMが承認した米国所在の第三者データ処理者であるCredlyのサービスを利用しています。IBM Digital Badgeを発行するために、お客様の個人情報（氏名、メールアドレス、取得したバッジ）がCredlyと共有されます。バッジの受け取り方法が記載されたメール通知がCredlyから届きます。お客様の個人情報は、バッジの発行、およびプログラムの報告と運営の目的で使用されます。IBMは、収集した個人情報を世界中のIBM子会社および第三者と共有する場合があります。個人情報は、IBMのプライバシー慣行に沿った方法で取り扱われます。IBMプライバシー・ステートメントは<a class="reference external" href="https://www.ibm.com/privacy/us/">こちら</a>でご覧いただけます。</p>
+</section>
+</section>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -471,6 +531,30 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">概要</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">試験</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">授与されるバッジ</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#credly">Credly</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

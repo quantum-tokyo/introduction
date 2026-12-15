@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>9量子ビットのShor符号 &#8212; Quantum Tokyo</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'courses/foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code_ja';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Quantum Tokyo - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Quantum Tokyo - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../intro.html">
+                    Quantum Tokyo へようこそ
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">学習コンテンツ</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../get_started.html">Qiskit の始め方</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/basics/basics-of-quantum-information-ja.html">量子情報の基礎</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/general-formation-of-quantum-information/general-formation-of-quantum-information-ja.html">量子情報の一般的定式化</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/utility-scale-quantum-computing/overview-ja.html">ユーティリティー・スケール量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../iqp_documents.html">IBM Quantum Plaform 教材 日本語訳</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://www.ibm.com/think/author/ryuki-tachibana">IBM Research Blog 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_ja.html">(旧) Qiskitテキストブック 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_new_ja.html">(旧)Qiskitテキストブック(Qiskitコース) 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_documents_ja.html">(旧) Qiskitドキュメント・チュートリアル 日本語版リンク集</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/ibm-quantum-challenge-textbook/intro.html">IBM Quantum Challengeで学ぶ量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qgss_ja.html">Qiskit Global Summer School （Qiskit夏の学校） 資料 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quantum_tokyo_materials.html">Quantum Tokyo 過去イベント資料</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../events.html">Qiskitコミュニティー関連イベント案内</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools.html">その他： IBM Quantum の便利なツール</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction/issues/new?title=Issue%20on%20page%20%2Fcourses/foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code_ja.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/shor-code_ja.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>9量子ビットのShor符号</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">符号の説明</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">ビット反転エラーと位相反転エラーの訂正</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cnot">エラーとCNOTゲート</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">ビット反転エラーの訂正</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">位相反転エラーの訂正</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">ビット反転と位相反転の同時エラー</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">ランダムなエラーに対するエラーの低減</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="shor">
+<h1>9量子ビットのShor符号<a class="headerlink" href="#shor" title="Link to this heading">#</a></h1>
+<p>ここからは9量子ビットのShor符号に目を向けます。これは、前のセクションで考えた2つの符号、すなわち1つのビット反転エラーを訂正できる量子ビット用の3ビット反復符号と、1つの位相反転エラーを訂正できるその修正版とを組み合わせて得られる量子誤り訂正符号です。</p>
+<section id="id1">
+<h2>符号の説明<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>9量子ビットのShor符号は、前のセクションの2つの符号を <em>連接</em> して得られる符号です。
+つまり、まず1量子ビットを3量子ビットに符号化する一方の符号化を適用し、次に最初の符号化で使った3つの量子ビットの <em>それぞれ</em> にもう一方の符号化を適用します。その結果、合計9個の量子ビットになります。</p>
+<p>より正確に言うと、この場合はどちらの順番で2つの符号を適用してもかまいませんが、ここではまず3ビット反復符号の修正版（位相反転エラーを検出するもの）を適用し、次に得られた3つの量子ビットの <em>それぞれ</em> を元の3ビット反復符号（ビット反転エラーを検出するもの）で独立に符号化することにします。
+この符号化を回路図で表すと次のようになります。</p>
+<p><img alt="3つのブロックを示す9量子ビットShor符号の符号化回路" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/Shor-encoder.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>図が示すように、Shor符号の9個の量子ビットは、3量子ビットずつの3つのブロックにまとめられていると考えます。各ブロックは <em>2番目</em> の符号化ステップ（通常の3ビット反復符号）から得られるものです。
+ここで3回独立に適用される通常の3ビット反復符号は、この文脈では <em>内側の符号</em> と呼ばれます。一方、<em>外側の符号</em> は最初の符号化ステップで使う符号、つまり位相反転エラーを検出する3ビット反復符号の修正版です。</p>
+<p>別の方法として、元の量子ビットの2つの標準基底状態がどのように符号化されるかを記述することで、符号を指定することもできます。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\vert 0\rangle &amp;
+\:\mapsto\:
+\frac{1}{2\sqrt{2}}
+(\vert 000\rangle + \vert 111\rangle) \otimes
+(\vert 000\rangle + \vert 111\rangle) \otimes
+(\vert 000\rangle + \vert 111\rangle) \\[4mm]
+\vert 1\rangle &amp;
+\:\mapsto\:
+\frac{1}{2\sqrt{2}}
+(\vert 000\rangle - \vert 111\rangle) \otimes
+(\vert 000\rangle - \vert 111\rangle) \otimes
+(\vert 000\rangle - \vert 111\rangle)
+\end{aligned}
+\end{split}\]</div>
+<p>これがわかれば、線形性によって、任意の量子ビットの状態ベクトルがどのように符号化されるかを決めることができます。</p>
+</section>
+<section id="id2">
+<h2>ビット反転エラーと位相反転エラーの訂正<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="cnot">
+<h3>エラーとCNOTゲート<a class="headerlink" href="#cnot" title="Link to this heading">#</a></h3>
+<p>9量子ビットのShor符号だけでなく他の符号についても、<span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーが量子ビットの符号化にどう影響するかを解析するには、これらのエラーとCNOTゲートの間のいくつかの簡単な関係を確認しておくと役立ちます。
+9量子ビットのShor符号の解析を始めるにあたって、ここで少し立ち止まってこれを確認しておくのがよいでしょう。</p>
+<p>次の回路図は、<span class="math notranslate nohighlight">\(X\)</span> ゲートとCNOTゲートの間の3つの基本的な関係を示しています。
+具体的には、CNOTの前に <em>ターゲット</em> 量子ビットに <span class="math notranslate nohighlight">\(X\)</span> ゲートを適用することは、順番を入れ替えてCNOTを先に実行することと等価です。しかし、CNOTの前に <em>制御</em> 量子ビットに <span class="math notranslate nohighlight">\(X\)</span> ゲートを適用することは、CNOTのあとに両方の量子ビットに <span class="math notranslate nohighlight">\(X\)</span> ゲートを適用することと等価です。
+最後に、CNOTの前に両方の量子ビットに <span class="math notranslate nohighlight">\(X\)</span> ゲートを適用することは、CNOTを先に適用してから制御量子ビットに <span class="math notranslate nohighlight">\(X\)</span> ゲートを適用することと等価です。
+これらの関係は、必要な行列の積を計算するか、標準基底状態に対する回路の作用を計算することで確かめられます。</p>
+<p><img alt="CNOTゲートの前後のXエラー" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/X-and-CNOT.svg?dpl=0-1-1564-441682db9945" /></p>
+<p><span class="math notranslate nohighlight">\(Z\)</span> ゲートについても状況は同様ですが、制御量子ビットとターゲット量子ビットの役割が入れ替わります。
+特に、次の量子回路で示される3つの関係があります。</p>
+<p><img alt="CNOTゲートの前後のZエラー" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/Z-and-CNOT.svg?dpl=0-1-1564-441682db9945" /></p>
+</section>
+<section id="id3">
+<h3>ビット反転エラーの訂正<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>では、9量子ビットのShor符号を使ってエラーをどのように検出・訂正できるかを考えましょう。まずビット反転エラーから始めます。以降、簡潔さのため、ビット反転エラーを一般に <span class="math notranslate nohighlight">\(X\)</span> エラーと呼ぶことにします。</p>
+<p><span class="math notranslate nohighlight">\(X\)</span> エラーを検出・訂正するには、符号化の3つのブロックをそれぞれ別々に扱えばよいだけです。
+各ブロックは、<span class="math notranslate nohighlight">\(X\)</span> エラーから守ってくれる3ビット反復符号による量子ビットの符号化です。そのため、先に説明したシンドローム測定と <span class="math notranslate nohighlight">\(X\)</span> エラーの訂正を各ブロックに行うことで、ブロックごとに1つまでの <span class="math notranslate nohighlight">\(X\)</span> エラーを検出・訂正できます。
+特に、符号化の9個の量子ビット上の <span class="math notranslate nohighlight">\(X\)</span> エラーが高々1つであれば、このエラーはこの手順によって検出・訂正されます。</p>
+<p>要するに、内側の符号がビット反転エラーを訂正するので、この符号ではビット反転エラーの訂正は簡単な問題です。</p>
+</section>
+<section id="id4">
+<h3>位相反転エラーの訂正<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>次に、位相反転エラー、簡潔に言えば <span class="math notranslate nohighlight">\(Z\)</span> エラーを考えます。
+今回は、何をすべきかがそれほど明らかではありません。<span class="math notranslate nohighlight">\(Z\)</span> エラーを検出するのは外側の符号ですが、内側の符号がどういうわけか「邪魔をしている」ように見え、これらのエラーの検出と訂正をやや難しくしているからです。</p>
+<p>Shor符号の9個の量子ビットのいずれかに、この図に示すような <span class="math notranslate nohighlight">\(Z\)</span> エラーが起きたとします。</p>
+<p><img alt="9量子ビットShor符号の量子ビット上のZエラー" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/Shor-phase-error-1.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>3ビット反復符号を使っているときに <span class="math notranslate nohighlight">\(Z\)</span> エラーが起きるとどうなるかは、すでに確認しました。
+それは、符号化の前に <span class="math notranslate nohighlight">\(Z\)</span> エラーが起きることと等価です。
+9量子ビットのShor符号の文脈では、これは、ブロック内の3つの量子ビットのどれに <span class="math notranslate nohighlight">\(Z\)</span> エラーが起きても常に同じ効果を持ち、それは内側の符号を適用する前に対応する量子ビットに <span class="math notranslate nohighlight">\(Z\)</span> エラーが起きることと等価だということを意味します。</p>
+<p>例えば、上の回路図は次の回路図と等価です。
+これは、上で説明した <span class="math notranslate nohighlight">\(Z\)</span> とCNOTゲートの関係を使って導くこともできますし、任意の量子ビット状態 <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> に対して回路を計算するだけでも確かめられます。</p>
+<p><img alt="9量子ビットShor符号における内側の符号の前のZエラー" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/Shor-phase-error-2.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>このことから、<span class="math notranslate nohighlight">\(Z\)</span> エラーを検出・訂正する1つの方法が考えられます。それは、内側の符号を <em>復号</em> することです。そうすると、外側の符号化に使った3つの量子ビットと、初期化された6つの作業用量子ビットが残ります。
+次に、外側の符号のこれら3つの量子ビットについて <span class="math notranslate nohighlight">\(Z\)</span> エラーを検査し、最後に内側の符号で再び符号化して、Shor符号で得られる9量子ビットの符号化に戻します。
+<span class="math notranslate nohighlight">\(Z\)</span> エラーを検出した場合は、内側の符号で再符号化する前に訂正することもできますし、再符号化したあとに、そのブロックのいずれかの量子ビットに <span class="math notranslate nohighlight">\(Z\)</span> ゲートを適用して訂正することもできます。</p>
+<p>符号化回路と上で示したエラー、そして今説明したステップ（ただし実際の訂正ステップは除く）を含む回路図を次に示します。</p>
+<p><img alt="9量子ビットShor符号のZエラー検出" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/Shor-phase-error-detect-1.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>この具体例では、シンドローム測定の結果は <span class="math notranslate nohighlight">\(11\)</span> であり、<span class="math notranslate nohighlight">\(Z\)</span> エラーが真ん中のブロックのいずれかの量子ビットで起きたことを突き止めています。</p>
+<p><span class="math notranslate nohighlight">\(Z\)</span> エラーを再符号化ステップの前ではなくあとに訂正することの利点の1つは、上の回路を簡略化できることです。
+次の回路は等価ですが、CNOTゲートが4つ少なくて済みます。</p>
+<p><img alt="9量子ビットShor符号の簡略化したZエラー検出" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/Shor-phase-error-detect-2.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>ここでも、シンドロームは <span class="math notranslate nohighlight">\(Z\)</span> エラーの影響を受けたのがどの量子ビットかではなく、どのブロックで <span class="math notranslate nohighlight">\(Z\)</span> エラーが起きたかを示します。ブロック内のどの量子ビットが影響を受けても、効果は同じです。
+そこで、影響を受けたブロックの3つの量子ビットのいずれかに <span class="math notranslate nohighlight">\(Z\)</span> ゲートを適用することで、エラーを訂正できます。</p>
+<p>余談ですが、ここに量子誤り訂正符号における <em>縮退</em> の例が見られます。特定のエラー（この場合は <span class="math notranslate nohighlight">\(Z\)</span> エラー）を、一意に特定することなく訂正できるのです。</p>
+</section>
+<section id="id5">
+<h3>ビット反転と位相反転の同時エラー<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>ここまでで、9量子ビットのShor符号を使って <span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーの両方を検出・訂正する方法、特に高々1つの <span class="math notranslate nohighlight">\(X\)</span> エラーまたは高々1つの <span class="math notranslate nohighlight">\(Z\)</span> エラーを検出・訂正する方法を見てきました。
+今度は、ビット反転エラーと位相反転エラーの両方が、場合によっては同じ量子ビットで起きたとしましょう。
+結論から言うと、この状況でも、これまでに説明したことと何か違うことをする必要はありません。
+この符号は、それ以上の修正なしに、1つまでの <span class="math notranslate nohighlight">\(X\)</span> エラーと1つまでの <span class="math notranslate nohighlight">\(Z\)</span> エラーを同時に検出・訂正できます。</p>
+<p>より具体的には、<span class="math notranslate nohighlight">\(X\)</span> エラーは通常の3ビット反復符号のシンドローム測定を3量子ビットの3つのブロックそれぞれに別々に行うことで検出されます。そして <span class="math notranslate nohighlight">\(Z\)</span> エラーは、すぐ上で説明した手順によって検出されます。この手順は、内側の符号を復号し、位相反転用の3ビット反復符号の修正版のシンドローム測定を行い、それから再符号化することと等価です。
+これら2つのエラー検出ステップ（および対応する訂正）は、互いに完全に独立に実行でき、実際、どちらの順番で実行してもかまいません。</p>
+<p>なぜそうなるかを理解するために、次の回路図に示す例を考えましょう。ここでは、真ん中のブロックの一番下の量子ビットが <span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーの両方の影響を受けています。</p>
+<p><img alt="9量子ビットShor符号のXZエラー" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/Shor-XZ-error.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>まず、エラーの順番は重要ではないことを確認しましょう。つまり、<span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーの位置を入れ替えても等価な回路が得られます。
+はっきりさせておくと、<span class="math notranslate nohighlight">\(X\)</span> と <span class="math notranslate nohighlight">\(Z\)</span> は可換ではなく、<em>反可換</em> です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+XZ =
+\begin{pmatrix}
+0 &amp; 1\\[1mm]
+1 &amp; 0
+\end{pmatrix}
+\begin{pmatrix}
+1 &amp; 0\\[1mm]
+0 &amp; -1
+\end{pmatrix}
+= \begin{pmatrix}
+0 &amp; -1\\[1mm]
+1 &amp; 0
+\end{pmatrix}
+= - \begin{pmatrix}
+1 &amp; 0\\[1mm]
+0 &amp; -1
+\end{pmatrix}
+\begin{pmatrix}
+0 &amp; 1\\[1mm]
+1 &amp; 0
+\end{pmatrix}
+= -ZX.
+\end{split}\]</div>
+<p>このことから、次の回路は、<span class="math notranslate nohighlight">\(-1\)</span> のグローバル位相因子を除いて、すぐ上の回路と等価です。</p>
+<p><img alt="9量子ビットShor符号のZXエラー" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/Shor-ZX-error.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>ここで、先ほどと同じように <span class="math notranslate nohighlight">\(Z\)</span> エラーを移動させて、別の等価な回路を得ることができます。</p>
+<p><img alt="9量子ビットShor符号のZXエラー" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/Shor-ZX-error-2.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>この時点で、<span class="math notranslate nohighlight">\(X\)</span> エラーを検出・訂正する手順を先に実行すれば <span class="math notranslate nohighlight">\(X\)</span> エラーが訂正され、そのあとに <span class="math notranslate nohighlight">\(Z\)</span> エラーを検出・訂正する手順を実行して、先ほどと同様に <span class="math notranslate nohighlight">\(Z\)</span> エラーを取り除けることは明らかです。</p>
+<p>あるいは、<span class="math notranslate nohighlight">\(Z\)</span> エラーを検出・訂正する手順を先に実行することもできます。
+この手順が1つ以上の <span class="math notranslate nohighlight">\(X\)</span> エラーがある場合でも期待どおりに機能するのは、符号化に使う9個の量子ビットのどれに対する <span class="math notranslate nohighlight">\(X\)</span> ゲートも、<span class="math notranslate nohighlight">\(Z\)</span> エラーのシンドロームを測定する簡略化した回路のすべてのゲートと可換であるという事実から従います。
+したがって、このシンドローム測定は、どのブロックが <span class="math notranslate nohighlight">\(Z\)</span> エラーの影響を受けたかを依然として正しく特定します。
+<span class="math notranslate nohighlight">\(X\)</span> エラーも起きていた場合でも、どのブロックの <span class="math notranslate nohighlight">\(Z\)</span> エラーもそのブロックのいずれかの量子ビットに <span class="math notranslate nohighlight">\(Z\)</span> ゲートを適用することで訂正されるという事実は、<span class="math notranslate nohighlight">\(X\)</span> ゲートと <span class="math notranslate nohighlight">\(Z\)</span> ゲートの順番を入れ替えてもグローバル位相を除いて等価な回路が得られるという、上と同じ議論から従います。</p>
+<p>以上から、9量子ビットのShor符号は、この符号で使う9個の量子ビットのいずれか1つに起きた <span class="math notranslate nohighlight">\(X\)</span> エラー、<span class="math notranslate nohighlight">\(Z\)</span> エラー、またはその両方を訂正できることがわかります。
+実際には、それより多くのエラーを訂正することもできます。これには、複数の <span class="math notranslate nohighlight">\(X\)</span> エラー（それらが異なるブロックに属する限り）や、複数の <span class="math notranslate nohighlight">\(Z\)</span> エラー（奇数個の <span class="math notranslate nohighlight">\(Z\)</span> エラーを受けるブロックが高々1つである限り）が含まれます。しかし今後、このレッスンの目的にとって最も重要なのは、任意の1つの量子ビット上の <span class="math notranslate nohighlight">\(X\)</span> エラー、<span class="math notranslate nohighlight">\(Z\)</span> エラー、またはその両方を訂正できるという点です。</p>
+</section>
+</section>
+<section id="id6">
+<h2>ランダムなエラーに対するエラーの低減<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>任意の量子エラーを扱うこのレッスンの最後のセクションに進む前に、パウリ行列で表されるエラーが量子ビットに <em>ランダム</em> に起きる場合の、9量子ビットのShor符号の性能を簡単に考えてみましょう。</p>
+<p>より具体的には、エラーが量子ビットに <em>独立</em> に起きる単純なノイズモデルを考えます。各量子ビットは確率 <span class="math notranslate nohighlight">\(p\)</span> でエラーを受け、異なる量子ビット上のエラーの間に相関はないものとします。
+これは、古典ビットに対する二元対称通信路と同様の考え方です。
+<span class="math notranslate nohighlight">\(X\)</span>、<span class="math notranslate nohighlight">\(Y\)</span>、<span class="math notranslate nohighlight">\(Z\)</span> エラーが起きる確率をそれぞれ別の値にすることもできますが、できるだけ単純にするために、9量子ビットのShor符号にとって最悪のシナリオ、つまり影響を受けた各量子ビットに <span class="math notranslate nohighlight">\(Y\)</span> エラーが起きる場合を考えます。
+ちなみに、<span class="math notranslate nohighlight">\(Y = iXZ\)</span> であることから、<span class="math notranslate nohighlight">\(Y\)</span> エラーは（無関係なグローバル位相因子を除いて）同じ量子ビットに <span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーの両方が起きることと等価です。
+これまで <span class="math notranslate nohighlight">\(Y\)</span> エラーを一見無視してきたのはこのためです。</p>
+<p>では、<span class="math notranslate nohighlight">\(\mathsf{Q}\)</span> が、エラーから守りたいある特定の状態にある量子ビットだとして、9量子ビットのShor符号を使う選択肢を考えてみましょう。
+自然に浮かぶ疑問は、「それを使うべきか？」というものです。</p>
+<p>答えは必ずしも「はい」ではありません。
+ノイズが多すぎる場合、つまりこの文脈では <span class="math notranslate nohighlight">\(p\)</span> が大きすぎる場合、Shor符号を使うと実際には状況が悪化することがあります。これは、<span class="math notranslate nohighlight">\(p\)</span> が2分の1より大きいときに3ビット反復符号が符号を使わない場合より悪くなるのと同じです。
+しかし、<span class="math notranslate nohighlight">\(p\)</span> が十分に小さければ、答えは「はい」であり、符号を使うべきです。符号化された状態が壊れる可能性が下がるからです。
+なぜそうなるのか、そしてこの符号にとって <span class="math notranslate nohighlight">\(p\)</span> が大きすぎる、あるいは十分に小さいとはどういうことかを見てみましょう。</p>
+<p>Shor符号は、もちろん <span class="math notranslate nohighlight">\(Y\)</span> エラーも含め、1量子ビット上の任意のパウリエラーを訂正しますが、2つ以上の <span class="math notranslate nohighlight">\(Y\)</span> エラーは正しく訂正できません。
+はっきりさせておくと、ここではこのセクションで先に説明した <span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーの訂正を使うことを前提としています。
+（もちろん、<span class="math notranslate nohighlight">\(Y\)</span> エラーだけを心配すればよいと事前にわかっていれば、当然訂正の方法を変えるでしょう。しかしそれはノイズモデルに対するずるであり、別のパウリエラーを選ぶことで、2つ以上の量子ビットがエラーの影響を受けたときにこの新しい訂正の選び方が失敗するようにモデルを変えることが常にできます。）</p>
+<p>したがって、この符号は、9個の量子ビットのうちエラーの影響を受けるのが高々1つである限り <span class="math notranslate nohighlight">\(\mathsf{Q}\)</span> を守ります。これが起きる確率は次のとおりです。</p>
+<div class="math notranslate nohighlight">
+\[
+(1-p)^9 + 9 p (1-p)^8.
+\]</div>
+<p>それ以外の場合、つまり次の確率で、</p>
+<div class="math notranslate nohighlight">
+\[
+1 - (1-p)^9 - 9 p (1-p)^8,
+\]</div>
+<p>符号は <span class="math notranslate nohighlight">\(\mathsf{Q}\)</span> を守ることに失敗します。</p>
+<p>具体的には、この文脈でそれが意味するのは、グローバル位相を除いて、恒等演算ではないパウリ演算が（論理量子ビットとしての）量子ビット <span class="math notranslate nohighlight">\(\mathsf{Q}\)</span> に適用されるということです。
+つまり、このレッスンで先に説明したようにShor符号に対して <span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーを検出・訂正すると、グローバル位相を除いて、<span class="math notranslate nohighlight">\(\mathsf{Q}\)</span> の元の状態に恒等演算でないパウリ演算を適用したものの符号化と等価な状態の符号化が残ることになります。
+より簡潔に言えば、<em>論理</em> エラーが起きたということです。
+これは <span class="math notranslate nohighlight">\(\mathsf{Q}\)</span> の元の状態、言い換えれば9個の <em>物理量子ビット</em> で符号化した <em>論理量子ビット</em> に影響を与えるかもしれませんし、与えないかもしれません。しかし、この解析では、この事象を失敗とみなすことにします。</p>
+<p>一方、符号を使わなかった場合は、ただ1つの量子ビットが確率 <span class="math notranslate nohighlight">\(p\)</span> で同様の運命（恒等演算でないパウリ演算を受けること）をたどります。
+最初の確率が2番目の確率より小さいとき、符号は役に立ちます。</p>
+<div class="math notranslate nohighlight">
+\[
+1 - (1-p)^9 - 9 p (1-p)^8 &lt; p.
+\]</div>
+<p>次のグラフは、<span class="math notranslate nohighlight">\(p\)</span> が非常に小さい値のときに符号が利点をもたらすことを示しています。損益分岐点は約 <span class="math notranslate nohighlight">\(0.0323\)</span> です。</p>
+<p><img alt="Shor符号を使った場合の独立なYエラーに対するエラー確率のグラフ" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/breakeven-Shor.svg?dpl=0-1-1564-441682db9945" /></p>
+<p><span class="math notranslate nohighlight">\(p\)</span> がこの損益分岐点より小さければ、符号は役に立ちます。
+損益分岐点では確率が等しいので、符号を使っても時間と8個の量子ビットを無駄にするだけです。
+そして損益分岐点を超えると、この符号は <span class="math notranslate nohighlight">\(\mathsf{Q}\)</span> に論理エラーが起きる可能性を <em>高めて</em> しまうので、絶対に使うべきではありません。</p>
+<p>3.25パーセント程度というのは、あまり良い損益分岐点には思えないかもしれません。特に、古典情報に対する3ビット反復符号の同様の損益分岐点である <span class="math notranslate nohighlight">\(50\%\)</span> と比べるとなおさらです。
+この違いは、大部分が、量子情報が古典情報よりも繊細で守るのが難しいという事実によるものです。
+しかしまた、9量子ビットのShor符号が世界初の量子誤り訂正符号として素晴らしい発見であることを認めつつも、実用的な観点からは、実際にはあまり良い符号ではないことも認めておくべきでしょう。</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./courses/foundations-of-quantum-error-correction/correcting-quantum-errors"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">符号の説明</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">ビット反転エラーと位相反転エラーの訂正</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cnot">エラーとCNOTゲート</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">ビット反転エラーの訂正</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">位相反転エラーの訂正</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">ビット反転と位相反転の同時エラー</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">ランダムなエラーに対するエラーの低減</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Quantum Tokyo
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright Quantum Tokyo 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
