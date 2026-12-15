@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>パウリ演算とオブザーバブル &#8212; Quantum Tokyo</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'courses/foundations-of-quantum-error-correction/stabilizer-formalism/pauli-operations-and-observables_ja';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Quantum Tokyo - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Quantum Tokyo - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../intro.html">
+                    Quantum Tokyo へようこそ
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">学習コンテンツ</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../get_started.html">Qiskit の始め方</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/basics/basics-of-quantum-information-ja.html">量子情報の基礎</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/general-formation-of-quantum-information/general-formation-of-quantum-information-ja.html">量子情報の一般的定式化</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/utility-scale-quantum-computing/overview-ja.html">ユーティリティー・スケール量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../iqp_documents.html">IBM Quantum Plaform 教材 日本語訳</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://www.ibm.com/think/author/ryuki-tachibana">IBM Research Blog 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_ja.html">(旧) Qiskitテキストブック 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_new_ja.html">(旧)Qiskitテキストブック(Qiskitコース) 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_documents_ja.html">(旧) Qiskitドキュメント・チュートリアル 日本語版リンク集</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/ibm-quantum-challenge-textbook/intro.html">IBM Quantum Challengeで学ぶ量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qgss_ja.html">Qiskit Global Summer School （Qiskit夏の学校） 資料 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quantum_tokyo_materials.html">Quantum Tokyo 過去イベント資料</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../events.html">Qiskitコミュニティー関連イベント案内</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools.html">その他： IBM Quantum の便利なツール</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction/issues/new?title=Issue%20on%20page%20%2Fcourses/foundations-of-quantum-error-correction/stabilizer-formalism/pauli-operations-and-observables_ja.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/courses/foundations-of-quantum-error-correction/stabilizer-formalism/pauli-operations-and-observables_ja.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>パウリ演算とオブザーバブル</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">パウリ演算の基本</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">パウリ行列の性質</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">複数の量子ビットに対するパウリ演算</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">生成元としてのパウリ演算</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">パウリオブザーバブル</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">エルミート行列のオブザーバブル</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">パウリ演算から得られる測定</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">位相推定による非破壊的な実装</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>パウリ演算とオブザーバブル<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>パウリ行列は、スタビライザー形式において中心的な役割を果たします。
+このレッスンはパウリ行列の議論から始めます。その基本的な代数的性質のいくつかを取り上げるとともに、パウリ行列（およびパウリ行列のテンソル積）がどのように測定を記述できるかについても説明します。</p>
+<section id="id2">
+<h2>パウリ演算の基本<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>以下がパウリ行列です。<span class="math notranslate nohighlight">\(2\times 2\)</span> の単位行列と、単位行列でない3つのパウリ行列が含まれます。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbb{I} =
+\begin{pmatrix}
+  1 &amp; 0\\
+  0 &amp; 1
+\end{pmatrix}
+\qquad
+X =
+\begin{pmatrix}
+  0 &amp; 1\\
+  1 &amp; 0
+\end{pmatrix}
+\qquad
+Y =
+\begin{pmatrix}
+  0 &amp; -i\\
+  i &amp; 0
+\end{pmatrix}
+\qquad
+Z =
+\begin{pmatrix}
+  1 &amp; 0\\
+  0 &amp; -1
+\end{pmatrix}
+\end{split}\]</div>
+<section id="id3">
+<h3>パウリ行列の性質<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>4つのパウリ行列はいずれも、ユニタリーかつエルミートです。
+このシリーズの前のほうでは、単位行列でないパウリ行列を表すのに <span class="math notranslate nohighlight">\(\sigma_x\)</span>、<span class="math notranslate nohighlight">\(\sigma_y\)</span>、<span class="math notranslate nohighlight">\(\sigma_z\)</span> という名前を使いましたが、誤り訂正の文脈では、代わりに大文字の <span class="math notranslate nohighlight">\(X\)</span>、<span class="math notranslate nohighlight">\(Y\)</span>、<span class="math notranslate nohighlight">\(Z\)</span> を使うのが慣例です。
+この慣例は前のレッスンでも使っており、残りのレッスンでも引き続きこれに従います。</p>
+<p>単位行列でない異なるパウリ行列どうしは、互いに <em>反可換</em> です。</p>
+<div class="math notranslate nohighlight">
+\[
+XY = -YX \qquad XZ = -ZX \qquad YZ = -ZY
+\]</div>
+<p>これらの反交換関係は単純で、掛け算を実行すれば簡単に確かめられますが、スタビライザー形式をはじめとするさまざまな場面で極めて重要です。
+これから見るように、単位行列でない2つの異なるパウリ行列の行列積で順序を入れ替えたときに現れるマイナス符号は、スタビライザー形式におけるエラーの検出にまさに対応しています。</p>
+<p>また、次の乗法規則も成り立ちます。</p>
+<div class="math notranslate nohighlight">
+\[
+XX = YY = ZZ = \mathbb{I} \qquad
+XY = iZ \qquad YZ = iX \qquad ZX = iY
+\]</div>
+<p>つまり、各パウリ行列はそれ自身の逆行列であり（これはユニタリーかつエルミートである任意の行列について常に成り立ちます）、単位行列でない2つの異なるパウリ行列を掛け合わせると、常に残りの単位行列でないパウリ行列の <span class="math notranslate nohighlight">\(\pm i\)</span> 倍になります。
+特に、位相因子を除けば <span class="math notranslate nohighlight">\(Y\)</span> は <span class="math notranslate nohighlight">\(X Z\)</span> と等価です。量子誤り訂正において <span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーに焦点を当て、<span class="math notranslate nohighlight">\(Y\)</span> エラーには一見関心がないように見えるのはこのためです。
+<span class="math notranslate nohighlight">\(X\)</span> はビット反転を表し、<span class="math notranslate nohighlight">\(Z\)</span> は位相反転を表すので、（グローバル位相因子を除けば）<span class="math notranslate nohighlight">\(Y\)</span> はその両方のエラーが同じ量子ビット上で同時に起きることを表します。</p>
+</section>
+<section id="id4">
+<h3>複数の量子ビットに対するパウリ演算<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>4つのパウリ行列はいずれも1量子ビットに対する演算（エラーである可能性もあります）を表しており、それらのテンソル積をとることで、複数の量子ビットに対する演算が得られます。
+用語について言っておくと、<em>n量子ビットのパウリ演算</em> と言うとき、それは任意の <span class="math notranslate nohighlight">\(n\)</span> 個のパウリ行列のテンソル積を意味します。例えば、以下に示す例は <span class="math notranslate nohighlight">\(n=9\)</span> の場合です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{gathered}
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \\[1mm]
+X \otimes X \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \\[1mm]
+X \otimes Y \otimes Z \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes X \otimes Y \otimes Z
+\end{gathered}
+\end{split}\]</div>
+<p><em>パウリ演算</em> という用語は、パウリ行列のテンソル積に <em>位相因子を付けたもの</em> を指すことがよくあります。あるいは、<span class="math notranslate nohighlight">\(\pm 1\)</span> や <span class="math notranslate nohighlight">\(\pm i\)</span> といった特定の位相因子だけを付けたものを指すこともあります。
+数学的な観点からは、このような位相因子を許すことには十分な理由があります。しかし、できるだけ単純にするために、このコースでは <em>パウリ演算</em> という用語を、1以外の位相因子の可能性を含まないパウリ行列のテンソル積を指すものとして使います。</p>
+<p><span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算の <em>重み</em> とは、テンソル積に含まれる単位行列でないパウリ行列の個数のことです。
+例えば、上の最初の例の重みは <span class="math notranslate nohighlight">\(0\)</span>、2番目の例の重みは <span class="math notranslate nohighlight">\(2\)</span>、3番目の例の重みは <span class="math notranslate nohighlight">\(6\)</span> です。
+直観的に言えば、<span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算の重みとは、それが自明でない作用をする量子ビットの数です。
+量子誤り訂正符号は、パウリ演算で表されるエラーを、その重みが大きすぎない限り検出・訂正できるように設計されるのが一般的です。</p>
+</section>
+<section id="id5">
+<h3>生成元としてのパウリ演算<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>パウリ演算の集まりを、演算の集合（より具体的には <em>群</em>）の <em>生成元</em> として考えると便利なことがあります。これは代数的な意味での生成元で、群論に馴染みのある方ならご存じでしょう。
+群論に馴染みがなくても大丈夫です。このレッスンにとって必須ではありません。
+ただし、量子誤り訂正をより深く探究したい方には、群論の基礎に馴染んでおくことを強くお勧めします。</p>
+<p><span class="math notranslate nohighlight">\(P_1, \ldots,  P_r\)</span> を <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算とします。
+<span class="math notranslate nohighlight">\(P_1, \ldots, P_r\)</span> によって <em>生成される集合</em> と言うとき、それはこれらの行列を、好きな組み合わせ、好きな順序で、それぞれを好きな回数だけ掛け合わせて得られる <em>すべての</em> 行列の集合を意味します。
+この集合を表すのに使う記法は <span class="math notranslate nohighlight">\(\langle P_1, \ldots, P_r \rangle\)</span> です。</p>
+<p>例えば、単位行列でない3つのパウリ行列によって生成される集合は次のとおりです。</p>
+<div class="math notranslate nohighlight">
+\[
+\langle X, Y, Z \rangle = \bigl\{\alpha P\,:\,\alpha\in\{1,i,-1,-i\},\; P\in\{\mathbb{I},X,Y,Z\} \bigr\}
+\]</div>
+<p>これは、先に挙げた乗法規則から導くことができます。
+この集合には16個の異なる行列が含まれており、一般に <em>パウリ群</em> と呼ばれます。</p>
+<p>2つ目の例として、<span class="math notranslate nohighlight">\(Y\)</span> を取り除くと、パウリ群の半分が得られます。</p>
+<div class="math notranslate nohighlight">
+\[
+\langle X, Z\rangle = \{ \mathbb{I}, X, Z, -iY, -\mathbb{I}, -X, -Z, iY \}
+\]</div>
+<p>（ひとまず）最後の例を挙げます。今回は <span class="math notranslate nohighlight">\(n=2\)</span> です。</p>
+<div class="math notranslate nohighlight">
+\[
+\langle X \otimes X, Z \otimes Z\rangle = \{ \mathbb{I}\otimes\mathbb{I}, X\otimes X, Z\otimes Z, -Y\otimes Y \}
+\]</div>
+<p>この場合に得られる元が4つだけなのは、<span class="math notranslate nohighlight">\(X\otimes X\)</span> と <span class="math notranslate nohighlight">\(Z\otimes Z\)</span> が可換であるためです。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+(X\otimes X)(Z\otimes Z) &amp; = (XZ) \otimes (XZ)\\
+&amp; = (-ZX)\otimes (-ZX)\\
+&amp; = (ZX)\otimes (ZX)\\
+&amp; = (Z\otimes Z)(X\otimes X).
+\end{aligned}
+\end{split}\]</div>
+</section>
+</section>
+<section id="id6">
+<h2>パウリオブザーバブル<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>パウリ行列、およびより一般に <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算はユニタリーであり、したがって量子ビットに対するユニタリー演算を記述します。
+しかし、これらは <em>エルミート</em> 行列でもあり、そのため、これから説明するように <em>測定</em> も記述します。</p>
+<section id="id7">
+<h3>エルミート行列のオブザーバブル<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>まず、任意のエルミート行列 <span class="math notranslate nohighlight">\(A\)</span> を考えます。
+<span class="math notranslate nohighlight">\(A\)</span> を <em>オブザーバブル</em> と呼ぶとき、私たちは <span class="math notranslate nohighlight">\(A\)</span> に、一意に定まるある射影測定を対応させています。
+言葉で言えば、取りうる測定結果は <span class="math notranslate nohighlight">\(A\)</span> の相異なる固有値であり、測定を定める射影は、<span class="math notranslate nohighlight">\(A\)</span> の対応する固有ベクトルが張る空間への射影です。
+したがって、このような測定の結果はたまたま実数になります。ただし、行列の固有値は有限個しかないので、与えられた <span class="math notranslate nohighlight">\(A\)</span> に対して異なる測定結果も有限個しかありません。</p>
+<p>より詳しく述べると、スペクトル定理により、次のように書くことができます。</p>
+<div class="math notranslate nohighlight">
+\[
+A = \sum_{k = 1}^m \lambda_k \Pi_k
+\]</div>
+<p>ここで、<span class="math notranslate nohighlight">\(\lambda_1,\ldots,\lambda_m\)</span> は <em>相異なる</em> 実数の固有値であり、<span class="math notranslate nohighlight">\(\Pi_1,\ldots,\Pi_m\)</span> は次を満たす射影です。</p>
+<div class="math notranslate nohighlight">
+\[
+\Pi_1 + \cdots + \Pi_m = \mathbb{I}.
+\]</div>
+<p>行列のこのような表し方は、固有値の順序を除いて一意です。
+別の言い方をすれば、固有値を <span class="math notranslate nohighlight">\(\lambda_1 &gt; \lambda_2 &gt; \cdots &gt; \lambda_m\)</span> のように降順に並べることにすれば、<span class="math notranslate nohighlight">\(A\)</span> を上の形に書く方法は1通りしかありません。</p>
+<p>この表し方に基づいて、オブザーバブル <span class="math notranslate nohighlight">\(A\)</span> に対応させる測定は、射影 <span class="math notranslate nohighlight">\(\Pi_1,\ldots,\Pi_m\)</span> によって記述される射影測定であり、固有値 <span class="math notranslate nohighlight">\(\lambda_1,\ldots,\lambda_m\)</span> はこれらの射影に対応する測定結果であると理解します。</p>
+</section>
+<section id="id8">
+<h3>パウリ演算から得られる測定<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>先ほど説明した種類の測定がパウリ演算の場合にどうなるかを、単位行列でない3つのパウリ行列から見ていきましょう。
+これらの行列は次のようなスペクトル分解をもちます。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{gathered}
+X = \vert {+} \rangle\langle {+} \vert - \vert {-} \rangle\langle {-} \vert\\
+Y = \vert {+i} \rangle\langle {+i} \vert - \vert {-i} \rangle\langle {-i} \vert\\
+Z = \vert {0} \rangle\langle {0} \vert - \vert {1} \rangle\langle {1} \vert
+\end{gathered}
+\end{split}\]</div>
+<p>したがって、<span class="math notranslate nohighlight">\(X\)</span>、<span class="math notranslate nohighlight">\(Y\)</span>、<span class="math notranslate nohighlight">\(Z\)</span> をオブザーバブルとみなしたときに定まる測定は、それぞれ次の
+射影の集合によって定まる射影測定です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{gathered}
+\bigl\{\vert {+} \rangle\langle {+} \vert, \vert {-} \rangle\langle {-} \vert \bigr\} \\
+\bigl\{\vert {+i} \rangle\langle {+i} \vert, \vert {-i} \rangle\langle {-i} \vert\bigr\} \\
+\bigl\{\vert {0} \rangle\langle {0} \vert, \vert {1} \rangle\langle {1} \vert\bigr\}
+\end{gathered}
+\end{split}\]</div>
+<p>3つのいずれの場合も、取りうる2つの測定結果は固有値 <span class="math notranslate nohighlight">\(+1\)</span> と <span class="math notranslate nohighlight">\(-1\)</span> です。
+このような測定は、一般に <span class="math notranslate nohighlight">\(X\)</span> 測定、<span class="math notranslate nohighlight">\(Y\)</span> 測定、<span class="math notranslate nohighlight">\(Z\)</span> 測定と呼ばれます。
+これらの測定には、「量子情報の一般的定式化」の「一般化された測定」のレッスンで出会いました。
+そこでは量子状態トモグラフィーの文脈で登場しました。</p>
+<p>もちろん、<span class="math notranslate nohighlight">\(Z\)</span> 測定は本質的には標準基底による測定にすぎず、<span class="math notranslate nohighlight">\(X\)</span> 測定は量子ビットのプラス／マイナス基底に関する測定です。ただし、ここで説明している測定では、固有値 <span class="math notranslate nohighlight">\(+1\)</span> と <span class="math notranslate nohighlight">\(-1\)</span> を実際の測定結果とみなしています。</p>
+<p><span class="math notranslate nohighlight">\(n\geq 2\)</span> 量子ビットに対するパウリ演算についても同じ手順に従うことができますが、このように記述される測定の取りうる結果はやはり2つだけであることを強調しておかなければなりません。すなわち、パウリ演算の固有値として取りうる唯一の値である <span class="math notranslate nohighlight">\(+1\)</span> と <span class="math notranslate nohighlight">\(-1\)</span> です。
+したがって、この場合、対応する2つの射影のランクは1より大きくなります。
+より正確には、単位行列でない任意の <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算について、<span class="math notranslate nohighlight">\(2^n\)</span> 次元の状態空間は常に、等しい次元をもつ2つの固有ベクトルの部分空間に分かれます。したがって、対応する測定を定める2つの射影のランクはどちらも <span class="math notranslate nohighlight">\(2^{n-1}\)</span> になります。</p>
+<p>したがって、<span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算をオブザーバブルとみなしたときに記述される測定は、その演算の固有ベクトルからなる <em>正規直交基底</em> に関する測定と同じものではなく、また、対応する各パウリ行列をオブザーバブルとして <span class="math notranslate nohighlight">\(n\)</span> 個の量子ビット上でそれぞれ独立に測定することとも同じではありません。
+これらの代替案はどちらも <span class="math notranslate nohighlight">\(2^n\)</span> 通りの測定結果を必要としますが、ここでは取りうる結果は <span class="math notranslate nohighlight">\(+1\)</span> と <span class="math notranslate nohighlight">\(-1\)</span> の2つだけです。</p>
+<p>例えば、2量子ビットのパウリ演算 <span class="math notranslate nohighlight">\(Z\otimes Z\)</span> をオブザーバブルとして考えましょう。
+スペクトル分解のテンソル積をとることで、実質的にテンソル積のスペクトル分解が得られます。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+Z\otimes Z &amp; = (\vert 0\rangle\langle 0\vert - \vert 1\rangle\langle 1\vert) \otimes (\vert 0\rangle\langle 0\vert - \vert 1\rangle\langle 1\vert)\\
+&amp; = \bigl( \vert 00\rangle\langle 00\vert + \vert 11\rangle\langle 11\vert \bigr) - \bigl( \vert 01\rangle\langle 01\vert + \vert 10\rangle\langle 10\vert \bigr)
+\end{aligned}
+\end{split}\]</div>
+<p>つまり、</p>
+<div class="math notranslate nohighlight">
+\[
+\Pi_0 = \vert 00\rangle\langle 00\vert + \vert 11\rangle\langle 11\vert
+\quad\text{and}\quad
+\Pi_1 = \vert 01\rangle\langle 01\vert + \vert 10\rangle\langle 10\vert,
+\]</div>
+<p>に対して <span class="math notranslate nohighlight">\(Z\otimes Z = \Pi_0 - \Pi_1\)</span> が成り立つので、これらが測定を定める2つの射影です。
+例えば、ベル状態 <span class="math notranslate nohighlight">\(\vert\phi^+\rangle\)</span> をこの測定で非破壊的に測定すると、確実に結果 <span class="math notranslate nohighlight">\(+1\)</span> が得られ、状態は測定によって変化しません。
+特に、状態が <span class="math notranslate nohighlight">\(\vert 00\rangle\)</span> や <span class="math notranslate nohighlight">\(\vert 11\rangle\)</span> に収縮することはありません。</p>
+</section>
+<section id="id9">
+<h3>位相推定による非破壊的な実装<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<p>任意の <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算について、そのオブザーバブルに対応する測定を、位相推定を使って非破壊的に実行できます。</p>
+<p>以下は、位相推定に基づく回路で、任意のパウリ行列 <span class="math notranslate nohighlight">\(P\)</span> について機能します。測定は一番上の量子ビットに対して行われます。
+回路内の標準基底測定の結果 <span class="math notranslate nohighlight">\(0\)</span> と <span class="math notranslate nohighlight">\(1\)</span> は、制御量子ビットが1つの位相推定で通常そうであるように、固有値 <span class="math notranslate nohighlight">\(+1\)</span> と <span class="math notranslate nohighlight">\(-1\)</span> に対応します。
+（この図では制御量子ビットが一番下にあることに注意してください。一方、「量子アルゴリズムの基礎」の「位相推定と素因数分解」
+のレッスンでは、制御量子ビットは上側に描かれていました。）</p>
+<p><img alt="位相推定を使ってパウリオブザーバブルを測定する回路" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/stabilizer-formalism/phase-estimation-Pauli.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>複数の量子ビットに対するパウリ演算についても、同様の方法が使えます。
+例えば、次の回路図は、<span class="math notranslate nohighlight">\(P_0,P_1,P_2 \in \{X,Y,Z\}\)</span> を任意に選んだときの <span class="math notranslate nohighlight">\(3\)</span> 量子ビットのパウリオブザーバブル <span class="math notranslate nohighlight">\(P_2\otimes P_1\otimes P_0\)</span> の非破壊測定を示しています。</p>
+<p><img alt="位相推定を使って3量子ビットのパウリオブザーバブルを測定する回路" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/stabilizer-formalism/phase-estimation-3-qubit-Pauli.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>この方法は、任意の <span class="math notranslate nohighlight">\(n\)</span> について、<span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリオブザーバブルに自然な形で一般化されます。
+もちろん、このような測定を実装する際には、パウリオブザーバブルのテンソル因子のうち <em>単位行列でない</em> ものに対してだけ制御ユニタリーゲートを含めれば十分です。制御恒等ゲートは単なる恒等ゲートなので、省略できます。
+つまり、この方法で実装する場合、重みの小さいパウリオブザーバブルほど小さな回路で済みます。</p>
+<p><span class="math notranslate nohighlight">\(n\)</span> によらず、これらの位相推定回路の制御量子ビットは1つだけであることに注目してください。これは、これらの測定の取りうる結果が2つだけであることと整合しています。
+これらの測定は制御量子ビット1つですでに完全なので、制御量子ビットを増やしても追加の情報は得られません。
+（これを確かめる1つの方法は、位相推定の一般的な手順から直接見ることです。仮定 <span class="math notranslate nohighlight">\(U^2 = \mathbb{I}\)</span> のもとでは、最初の制御量子ビット以降の追加の制御量子ビットはすべて無意味になります。）</p>
+<p>以下は具体的な例で、<span class="math notranslate nohighlight">\(Z\otimes Z\)</span> 測定の非破壊的な実装です。これは、まもなく見る、3ビット反復符号をスタビライザー符号として記述することに関連しています。</p>
+<p><img alt="位相推定を使ってZZオブザーバブルを測定する回路" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/stabilizer-formalism/phase-estimation-ZZ.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>この場合、およびより一般に2つより多くの <span class="math notranslate nohighlight">\(Z\)</span> オブザーバブルのテンソル積の場合には、回路を簡単にできます。</p>
+<p><img alt="ZZオブザーバブルを測定する簡略化された回路" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/stabilizer-formalism/simplified-ZZ.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>したがって、この測定は、2つの量子ビットの標準基底状態のパリティ（すなわちXOR）を非破壊的に測定することと等価です。</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./courses/foundations-of-quantum-error-correction/stabilizer-formalism"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">パウリ演算の基本</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">パウリ行列の性質</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">複数の量子ビットに対するパウリ演算</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">生成元としてのパウリ演算</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">パウリオブザーバブル</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">エルミート行列のオブザーバブル</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">パウリ演算から得られる測定</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">位相推定による非破壊的な実装</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Quantum Tokyo
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright Quantum Tokyo 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

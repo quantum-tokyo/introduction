@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>トーリック符号 &#8212; Quantum Tokyo</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'courses/foundations-of-quantum-error-correction/quantum-code-constructions/toric-code_ja';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Quantum Tokyo - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Quantum Tokyo - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../intro.html">
+                    Quantum Tokyo へようこそ
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">学習コンテンツ</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../get_started.html">Qiskit の始め方</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/basics/basics-of-quantum-information-ja.html">量子情報の基礎</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/general-formation-of-quantum-information/general-formation-of-quantum-information-ja.html">量子情報の一般的定式化</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/utility-scale-quantum-computing/overview-ja.html">ユーティリティー・スケール量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../iqp_documents.html">IBM Quantum Plaform 教材 日本語訳</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://www.ibm.com/think/author/ryuki-tachibana">IBM Research Blog 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_ja.html">(旧) Qiskitテキストブック 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_new_ja.html">(旧)Qiskitテキストブック(Qiskitコース) 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_documents_ja.html">(旧) Qiskitドキュメント・チュートリアル 日本語版リンク集</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/ibm-quantum-challenge-textbook/intro.html">IBM Quantum Challengeで学ぶ量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qgss_ja.html">Qiskit Global Summer School （Qiskit夏の学校） 資料 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quantum_tokyo_materials.html">Quantum Tokyo 過去イベント資料</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../events.html">Qiskitコミュニティー関連イベント案内</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools.html">その他： IBM Quantum の便利なツール</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction/issues/new?title=Issue%20on%20page%20%2Fcourses/foundations-of-quantum-error-correction/quantum-code-constructions/toric-code_ja.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/courses/foundations-of-quantum-error-correction/quantum-code-constructions/toric-code_ja.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>トーリック符号</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">トーリック符号の説明</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">エラーの検出</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">エラーの訂正</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>トーリック符号<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>次に、1997年にAlexei Kitaevによって発見された、<em>トーリック符号</em> と呼ばれる特定のCSS符号について説明します。
+実際には、トーリック符号は単一の符号ではなく、2から始まる正の整数それぞれに対して1つずつ符号がある、符号の族です。
+これらの符号は、いくつかの重要な性質を持っています。</p>
+<ul class="simple">
+<li><p>スタビライザー生成元は <em>低い重み</em> を持ち、特にすべて重み4です。符号理論の用語で言えば、トーリック符号は量子低密度パリティ検査符号、すなわち <em>量子LDPC符号</em> の一例です（この場合、<em>低い</em> とは4を意味します）。各スタビライザー生成元の測定にそれほど多くの量子ビットが関わる必要がないので、これは好都合です。</p></li>
+<li><p>トーリック符号は <em>幾何学的局所性</em> を持っています。これは、スタビライザー生成元の重みが低いだけでなく、各スタビライザー生成元の測定が互いに近い量子ビットだけに関わるように、量子ビットを空間的に配置できることを意味します。原理的には、これにより、空間的に離れた量子ビットが関わる場合よりも、これらの測定を実装しやすくなります。</p></li>
+<li><p>トーリック符号の族に属する符号は、次第に <em>大きな距離</em> を持つようになり、比較的 <em>高いエラー率</em> に耐えることができます。</p></li>
+</ul>
+<section id="id2">
+<h2>トーリック符号の説明<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p><span class="math notranslate nohighlight">\(L\geq 2\)</span> を正の整数とし、いわゆる <em>周期境界</em> を持つ <span class="math notranslate nohighlight">\(L\times L\)</span> 格子を考えます。
+たとえば、次の図は <span class="math notranslate nohighlight">\(L=9\)</span> の場合の <span class="math notranslate nohighlight">\(L\times L\)</span> 格子を表しています。</p>
+<p><img alt="周期境界を持つ9×9格子" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/9-by-9-lattice.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>右側と下側の線が点線になっていることに注意してください。
+これは、右側の点線が左端の線と <em>同じ線</em> であり、同様に、下側の点線が一番上の線と同じ線であることを示しています。</p>
+<p>このような配置を物理的に実現するには3次元が必要です。
+具体的には、まず左右の辺を合わせて格子を円筒にし、次にその円筒を曲げて、もともと格子の上下の辺だった両端の円が出会うようにすればよいでしょう。
+あるいは、先に上下を合わせてから左右を合わせることもできます。どちらの方法でもうまくいき、この議論の目的上、どちらを選んでもかまいません。</p>
+<p>こうして得られるのが <em>トーラス</em>、言い換えればドーナツです（ただし、これは中身の詰まった立体ではなく、格子は単にトーラスの <em>表面</em> になっているだけなので、タイヤのチューブを思い浮かべるほうがよいかもしれません）。「トーリック符号」という名前はここから来ています。</p>
+<p><img alt="トーラス状に巻かれた9×9格子" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/torus.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>このようなトーラス上で格子の隣り合う点の間を「動き回る」方法は、昔ながらのビデオゲームで遊んだことのある人にはおなじみでしょう。そうしたゲームでは、画面の上端から外に出ると下端から現れ、画面の左右の端についても同様です。
+3次元空間内のトーラスについて具体的に語るのではなく、このような見方で周期境界を持つこの格子を捉えることにします。</p>
+<p>次に、次の図に示すように、量子ビットをこの格子の <em>辺</em> の上に配置します。図では、量子ビットは青い塗りつぶしの円で示されています。</p>
+<p><img alt="9×9の周期格子の辺上の量子ビット" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/qubits-on-lattice-edges.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>点線上に置かれた量子ビットが塗りつぶされていないのは、格子の一番上の線と一番左の線上ですでに表されているからです。
+全部で <span class="math notranslate nohighlight">\(2L^2\)</span> 個の量子ビットがあります。すなわち、水平な線上に <span class="math notranslate nohighlight">\(L^2\)</span> 個、垂直な線上に <span class="math notranslate nohighlight">\(L^2\)</span> 個の量子ビットがあります。</p>
+<p>トーリック符号そのものを記述するには、あとはスタビライザー生成元を記述すればよいだけです。</p>
+<ul class="simple">
+<li><p>格子の線によって形作られる各 <em>タイル</em> に対して、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元が1つあります。これは、そのタイルに接する4つの量子ビット上の <span class="math notranslate nohighlight">\(Z\)</span> 行列と、それ以外のすべての量子ビット上の恒等行列とのテンソル積をとることで得られます。</p></li>
+<li><p>格子の線によって形作られる各 <em>頂点</em> に対して、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元が1つあります。これは、その頂点に隣接する4つの量子ビット上の <span class="math notranslate nohighlight">\(X\)</span> 行列と、それ以外のすべての量子ビット上の恒等行列とのテンソル積をとることで得られます。</p></li>
+</ul>
+<p>どちらの場合も、重み4のパウリ演算が得られます。個々のスタビライザー生成元は次のように図示できます。</p>
+<p><img alt="トーリック符号のスタビライザー生成元の種類" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/toric-code-stabilizer-generators.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>次の図は、格子そのものの上でスタビライザー生成元のいくつかの例を示したものです。
+周期境界をまたいで巻きつくスタビライザー生成元も含まれていることに注意してください。
+周期境界をまたいで巻きつくこれらの生成元は特別なものではなく、そうでない生成元と何ら区別されるものではありません。</p>
+<p><img alt="格子上のスタビライザー生成元の例" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/stabilizer-generator-examples.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>これが有効なスタビライザー符号であるためには、スタビライザー生成元が可換でなければなりません。
+いつものように、<span class="math notranslate nohighlight">\(Z\)</span> はそれ自身と可換であり、恒等行列はすべてのものと可換であるため、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元はすべて互いに可換です。<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元についても同様です。
+前の図に示した例のように、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元が互いに素な量子ビットの集合に非自明に作用する場合、それらが可換であることは明らかです。
+残る可能性は、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元が非自明に作用する量子ビットが重なっている場合であり、そうなるときには常に、次の図のように、生成元は2つの量子ビットで重なっていなければなりません。</p>
+<p><img alt="トーリック符号の重なり合うスタビライザー生成元" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/stabilizer-generators-overlap.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>その結果、<span class="math notranslate nohighlight">\(Z\otimes Z\)</span> と <span class="math notranslate nohighlight">\(X\otimes X\)</span> が可換であるのとちょうど同じように、このような2つのスタビライザー生成元は可換です。
+したがって、スタビライザー生成元はすべて互いに可換です。</p>
+<p>スタビライザー符号のスタビライザー生成元に要求される2つ目の条件は、それらが極小な生成系をなすことです。
+実は、この集まりはこの条件を満たして <em>いません</em>。すべての <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元を掛け合わせると恒等演算が得られ、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元についても同様だからです。
+したがって、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元のどれか1つは残りすべての積として表すことができ、同様に、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元のどれか1つは残りの <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元の積として表すことができます。
+しかし、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元のどれか1つと <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元のどれか1つを取り除けば、極小な生成系が得られます。</p>
+<p>はっきりさせておくと、実際には私たちはすべてのスタビライザー生成元を等しく重視しており、厳密に操作的な意味では、各タイプから取り除くスタビライザー生成元を1つずつ選ぶ必要はまったくありません。
+しかし、符号を <em>解析</em> するため、特に生成元を数えるためには、各タイプのスタビライザー生成元が1つずつ取り除かれて極小な生成系が得られていると想像することができます。その際、取り除かれた生成元の結果は（それらをオブザーバブルとみなして）同じタイプの他のすべてのスタビライザー生成元オブザーバブルの結果から常に推論できることに留意しておきます。</p>
+<p>これにより、（仮想的な）極小な生成系には各タイプのスタビライザー生成元が <span class="math notranslate nohighlight">\(L^2 - 1\)</span> 個、合計で <span class="math notranslate nohighlight">\(2L^2 - 2\)</span> 個残ります。
+量子ビットは全部で <span class="math notranslate nohighlight">\(2L^2\)</span> 個あるので、トーリック符号は <span class="math notranslate nohighlight">\(2L^2 - 2 (L^2 - 1) = 2\)</span> 個の量子ビットを符号化することになります。</p>
+<p>スタビライザー生成元に要求される最後の条件は、すべてのスタビライザー生成元によって固定される量子状態ベクトルが少なくとも1つ存在することです。
+符号の解析を進めるにつれてこれが成り立つことがわかりますが、スタビライザー生成元から <span class="math notranslate nohighlight">\(2L^2\)</span> 個すべての量子ビット上の恒等行列の <span class="math notranslate nohighlight">\(-1\)</span> 倍を生成する方法がないことを論証することもできます。</p>
+</section>
+<section id="id3">
+<h2>エラーの検出<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>トーリック符号はシンプルでエレガントな記述を持っていますが、その量子誤り訂正の性質は、一見しただけではまったく明らかではないかもしれません。
+実は、これは驚くべき符号なのです！
+なぜ、そしてどのようにうまくいくのかを理解するために、さまざまなエラーとそれらが生じさせるシンドロームを考えることから始めましょう。</p>
+<p>トーリック符号は、すべてのスタビライザー生成元が <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元か <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元のどちらかなので、CSS符号です。
+これは、<span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーを別々に検出（そして場合によっては訂正）できることを意味します。
+実際、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元の間には単純な対称性があり、それによって <span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーを本質的に同じ方法で解析できます。
+そこで、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元によって検出される可能性のある <span class="math notranslate nohighlight">\(X\)</span> エラーに焦点を当てることにします。ただし、以下の議論はすべて、<span class="math notranslate nohighlight">\(X\)</span> エラーから、同様に <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元によって検出される <span class="math notranslate nohighlight">\(Z\)</span> エラーへと読み替えることができます。</p>
+<p>次の図は、1つの量子ビット上の <span class="math notranslate nohighlight">\(X\)</span> エラーの影響を表しています。
+ここでは、<span class="math notranslate nohighlight">\(2L^2\)</span> 個の量子ビットが以前はトーリック符号の符号空間に含まれる状態にあり、すべてのスタビライザー生成元の測定が <span class="math notranslate nohighlight">\(+1\)</span> を出力していたと仮定します。
+<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元は <span class="math notranslate nohighlight">\(X\)</span> エラーを検出し、図の各タイルに対してそのようなスタビライザー生成元が1つずつあるので、対応するスタビライザー生成元の測定結果をそのタイルの色で示すことができます。
+結果 <span class="math notranslate nohighlight">\(+1\)</span> は白いタイルで、結果 <span class="math notranslate nohighlight">\(-1\)</span> は灰色のタイルで示します。
+量子ビットの1つにビット反転エラーが起きると、その影響として、影響を受けた量子ビットに接する2つのタイルに対応するスタビライザー生成元の測定が <span class="math notranslate nohighlight">\(-1\)</span> を出力するようになります。</p>
+<p><img alt="トーリック符号における1つのビット反転エラーの影響" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/toric-code-bit-flip.svg?dpl=0-1-1564-441682db9945" /></p>
+<p><span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元とそのふるまいを考えれば、これは直観的に理解できます。
+本質的に、各 <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元は、対応するタイルに接する4つの量子ビットの（標準基底に関する）<em>パリティ</em> を測定します。
+したがって、結果 <span class="math notranslate nohighlight">\(+1\)</span> は、これら4つの量子ビット上に <span class="math notranslate nohighlight">\(X\)</span> エラーが起きていないことを示すのではなく、これらの量子ビット上に <em>偶数</em> 個の <span class="math notranslate nohighlight">\(X\)</span> エラーが起きたことを示します。一方、結果 <span class="math notranslate nohighlight">\(-1\)</span> は <em>奇数</em> 個の <span class="math notranslate nohighlight">\(X\)</span> エラーが起きたことを示します。
+したがって、1つの <span class="math notranslate nohighlight">\(X\)</span> エラーは、それが接する両方のタイルで4ビットのパリティを反転させ、スタビライザー生成元の測定が <span class="math notranslate nohighlight">\(-1\)</span> を出力する原因となります。</p>
+<p>次に、複数の <span class="math notranslate nohighlight">\(X\)</span> エラーを導入して何が起こるかを見てみましょう。
+具体的には、隣り合う <span class="math notranslate nohighlight">\(X\)</span> エラーの連鎖を考えます。ここで、2つの <span class="math notranslate nohighlight">\(X\)</span> エラーが隣り合うとは、それらが同じタイルに接する量子ビットに影響を与えることを言います。</p>
+<p><img alt="トーリック符号におけるビット反転エラーの連鎖の影響" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/X-error-chain.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>この場合、連鎖の端点にある2つの <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元はどちらも結果 <span class="math notranslate nohighlight">\(-1\)</span> を与えます。対応するこれら2つのタイル上で奇数個の <span class="math notranslate nohighlight">\(X\)</span> エラーが起きているからです。
+一方、それ以外のすべての <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元は、連鎖に接しているが端点ではないものも含めて、結果 <span class="math notranslate nohighlight">\(+1\)</span> を与えます。対応するタイルに接する量子ビット上で偶数個の <span class="math notranslate nohighlight">\(X\)</span> エラーが起きているからです。</p>
+<p>したがって、端点を持つ <span class="math notranslate nohighlight">\(X\)</span> エラーの連鎖があれば、トーリック符号はエラーが起きたことを検出し、連鎖の端点に対応する <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元の測定結果が <span class="math notranslate nohighlight">\(-1\)</span> になります。
+実際のエラーの連鎖は明らかにならず、端点だけがわかることに注意してください！
+これで問題ありません。次の節で見るように、エラーを訂正するために、どの量子ビットが <span class="math notranslate nohighlight">\(X\)</span> エラーの影響を受けたかを正確に知る必要はないからです。
+（トーリック符号は、訂正するエラーを一般には一意に特定しないという意味で、高度に <em>縮退した</em> 符号の一例です。）</p>
+<p>しかし、隣り合う <span class="math notranslate nohighlight">\(X\)</span> エラーの連鎖が端点を持たないこともありえます。つまり、次の図のように、エラーの連鎖が <em>閉じたループ</em> を形成することがあります。</p>
+<p><img alt="トーリック符号におけるビット反転エラーの閉じたループ" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/X-error-loop.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>このような場合、すべてのタイル上で偶数個の <span class="math notranslate nohighlight">\(X\)</span> エラーが起きているので、すべてのスタビライザー生成元の測定は結果 <span class="math notranslate nohighlight">\(+1\)</span> になります。
+したがって、隣り合う <span class="math notranslate nohighlight">\(X\)</span> エラーの閉じたループは符号によって検出されません。</p>
+<p>閉じたループを形成するには <span class="math notranslate nohighlight">\(X\)</span> エラーが4つあれば十分なので（そして私たちは距離4の符号よりもはるかに良いものを期待しているので）、これは残念なことに思えるかもしれません。
+しかし、前の図に示した形の <span class="math notranslate nohighlight">\(X\)</span> エラーの閉じたループは、実際にはエラーではありません。それはスタビライザーに含まれているからです！
+<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元に加えて、格子の各頂点に対して <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元もあったことを思い出してください。
+そして、隣り合う <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元を掛け合わせると、その結果として <span class="math notranslate nohighlight">\(X\)</span> 演算の閉じたループが得られます。
+たとえば、前の図の閉じたループは、次の図に示す <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元を掛け合わせることで得られます。</p>
+<p><img alt="Xスタビライザー生成元によって生成されるビット反転エラーの閉じたループ" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/X-error-loop-generated.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>しかし、私たちが考えうる <span class="math notranslate nohighlight">\(X\)</span> エラーの閉じたループはこの種類だけではなく、<span class="math notranslate nohighlight">\(X\)</span> エラーのすべての閉じたループがスタビライザーに含まれるわけではありません。
+具体的には、さまざまな種類のループは次のように特徴づけられます。ここで「水平／垂直な格子線」とは、周期格子における量子ビットの1行／1列全体のことを意味します（Xエラーの影響を受けた量子ビットのループを構成する線分のことではありません）。</p>
+<ol class="arabic simple">
+<li><p>すべての水平な格子線とすべての垂直な格子線上で、偶数個の量子ビットに影響を与える <span class="math notranslate nohighlight">\(X\)</span> エラーの閉じたループ。上に示した例はこのカテゴリーに属します。各格子線は、エラーの閉じたループと、たとえばループの内側へ入るときに1回、そしてエラーの閉じたループから再び外へ出るときに1回交わるからです。この形のループは、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元を掛けることで実質的に恒等演算まで縮めることができるので、常にスタビライザーに含まれます。</p></li>
+<li><p>少なくとも1本の水平な格子線、または少なくとも1本の垂直な格子線上で、奇数個の辺の量子ビットに影響を与える <span class="math notranslate nohighlight">\(X\)</span> エラーの閉じたループ。この形のループは決してスタビライザーに含まれないので、符号によって検出されない自明でないエラーを表します。</p></li>
+</ol>
+<p>2つ目のカテゴリーに属する <span class="math notranslate nohighlight">\(X\)</span> エラーの閉じたループの例を次の図に示します。</p>
+<p><img alt="スタビライザーに含まれないビット反転エラーの閉じたループ" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/X-error-logical.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>このような <span class="math notranslate nohighlight">\(X\)</span> エラーのループがスタビライザーに含まれないのは、どの <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元も、量子ビットの各水平格子線と各垂直格子線上に偶数個の <span class="math notranslate nohighlight">\(X\)</span> 演算を置くからです。
+したがって、これは符号が検出できない自明でないエラーの実例です。</p>
+<p>鍵となるのは、2つ目の種類のループを形成する唯一の方法がトーラスを一周すること、すなわち、トーラスの中央の穴の周りを回るか、穴を通り抜けるか、あるいはその両方を行うことだという点です。
+直観的に言えば、このような <span class="math notranslate nohighlight">\(X\)</span> エラーの連鎖は、トーラスのトポロジーがそれを妨げるため、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元を掛けることによって無に縮めることはできません。
+このため、トーリック符号は <em>トポロジカル</em> 量子誤り訂正符号に分類されることがあります。
+このようなループの長さは最短で <span class="math notranslate nohighlight">\(L\)</span> であり、したがってこれがトーリック符号の距離になります。長さが <span class="math notranslate nohighlight">\(L\)</span> 未満の <span class="math notranslate nohighlight">\(X\)</span> エラーの閉じたループはすべて1つ目のカテゴリーに属さなければならないので、スタビライザーに含まれます。そして、端点を持つ <span class="math notranslate nohighlight">\(X\)</span> エラーの連鎖はすべて符号によって検出されます。</p>
+<p>トーリック符号は <span class="math notranslate nohighlight">\(2L^2\)</span> 個の量子ビットを使って <span class="math notranslate nohighlight">\(2\)</span> 個の量子ビットを符号化し、距離 <span class="math notranslate nohighlight">\(L\)</span> を持つので、<span class="math notranslate nohighlight">\([[2L^2,2,L]]\)</span> スタビライザー符号であることがわかります。</p>
+</section>
+<section id="id4">
+<h2>エラーの訂正<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>ここまでトーリック符号におけるエラーの <em>検出</em> について説明してきましたが、次にエラーを <em>訂正</em> する方法について簡単に説明します。
+トーリック符号はCSS符号なので、<span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーは独立に検出・訂正できます。
+引き続き <span class="math notranslate nohighlight">\(X\)</span> エラーを検出する <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元に焦点を当てて、<span class="math notranslate nohighlight">\(X\)</span> エラーの連鎖をどのように訂正できるかを考えましょう。
+（<span class="math notranslate nohighlight">\(Z\)</span> エラーは対称的な方法で訂正されます。）</p>
+<p><span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元を測定したときに <span class="math notranslate nohighlight">\((+1,\ldots,+1)\)</span> とは異なるシンドロームが現れた場合、結果 <span class="math notranslate nohighlight">\(-1\)</span> は、1つ以上の <span class="math notranslate nohighlight">\(X\)</span> エラーの連鎖の端点を明らかにします。
+<span class="math notranslate nohighlight">\(-1\)</span> の結果どうしを組にし、それらの間に <span class="math notranslate nohighlight">\(X\)</span> による訂正の連鎖を形成することで、これらのエラーの訂正を試みることができます。
+その際、訂正を行う経路として <em>最短経路</em> を選ぶのが理にかなっています。</p>
+<p>たとえば、次の図を考えましょう。この図は、マゼンタの線と円で示された <span class="math notranslate nohighlight">\(X\)</span> エラーの連鎖によって引き起こされた、灰色のタイルで示される2つの <span class="math notranslate nohighlight">\(-1\)</span> の結果を持つシンドロームを表しています。
+すでに述べたように、連鎖そのものはシンドロームによって明らかにはならず、端点だけが見えます。</p>
+<p><img alt="最短経路によるXエラーの訂正" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/X-error-correction.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>このエラーの連鎖の訂正を試みるには、<span class="math notranslate nohighlight">\(-1\)</span> の測定結果の間の最短経路を選び、その経路に沿った量子ビット（図では黄色で示されています）に訂正として <span class="math notranslate nohighlight">\(X\)</span> ゲートを適用します。
+訂正は実際のエラーの連鎖と一致しないかもしれませんが、エラーと訂正を合わせると、符号のスタビライザーに含まれる <span class="math notranslate nohighlight">\(X\)</span> 演算の閉じたループが形成されます。
+したがって、エラーと訂正を合わせた効果は符号化された状態に何もしないことになるので、この状況では訂正は成功します。</p>
+<p>この戦略が常に成功するとは限りません。
+たとえば、前の図と同じシンドロームに対する別の説明が次の図に示されています。</p>
+<p><img alt="訂正によって論理エラーが完成してしまう例" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/correction-complete-error.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>今回は、前と同じ訂正の連鎖ではこのエラーの連鎖を訂正できません。エラーと訂正を合わせた効果として、トーラスを一周する <span class="math notranslate nohighlight">\(X\)</span> 演算の閉じたループが得られ、それが符号空間に自明でない影響を与えるからです。
+したがって、今述べた戦略、すなわち2つの <span class="math notranslate nohighlight">\(-1\)</span> のシンドローム測定結果の間で <span class="math notranslate nohighlight">\(X\)</span> による訂正の最短経路を選ぶという戦略が、このシンドロームを引き起こしたエラーを正しく訂正するという保証はありません。</p>
+<p>ノイズモデルにもよりますが、次の図が示すように、<span class="math notranslate nohighlight">\(-1\)</span> の成分を2つより多く持つシンドロームが測定されることのほうがおそらく多いでしょう。</p>
+<p><img alt="複数の訂正の連鎖" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/quantum-code-constructions/multiple-correction-chains.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>このような場合については、さまざまな訂正戦略が知られています。
+自然な戦略の1つは、図に黄色で示されているように、<span class="math notranslate nohighlight">\(-1\)</span> の測定結果を組にすることを試み、組どうしを結ぶ最短経路に沿って訂正を行うことです。
+具体的には、<span class="math notranslate nohighlight">\(-1\)</span> の測定結果の間の <em>最小重み完全マッチング</em> を計算し、次に各組を <span class="math notranslate nohighlight">\(X\)</span> による訂正の最短経路で結びます。
+最小重み完全マッチングの計算は、1960年代にEdmondsによって発見された <em>ブロッサムアルゴリズム</em> と呼ばれる古典アルゴリズムによって効率的に行うことができます。</p>
+<p>この手法は、最も典型的に研究されているノイズモデルに対しては一般に最適ではありませんが、数値シミュレーションに基づくと、<span class="math notranslate nohighlight">\(X\)</span>、<span class="math notranslate nohighlight">\(Y\)</span>、<span class="math notranslate nohighlight">\(Z\)</span> が等確率で起きる独立なパウリエラーを仮定した場合、ノイズ率がおよそ10%未満であれば、実際には非常にうまく機能します。
+<span class="math notranslate nohighlight">\(L\)</span> を大きくしても、符号が役立ち始める損益分岐点には大きな影響はありませんが、エラー率が損益分岐点を下回って減少していくにつれて、論理エラーの確率がより速く減少するようになります。</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./courses/foundations-of-quantum-error-correction/quantum-code-constructions"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">トーリック符号の説明</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">エラーの検出</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">エラーの訂正</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Quantum Tokyo
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright Quantum Tokyo 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

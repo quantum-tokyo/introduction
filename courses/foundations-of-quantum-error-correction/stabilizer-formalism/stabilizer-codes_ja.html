@@ -1,0 +1,1123 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>スタビライザー符号 &#8212; Quantum Tokyo</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes_ja';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Quantum Tokyo - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Quantum Tokyo - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../intro.html">
+                    Quantum Tokyo へようこそ
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">学習コンテンツ</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../get_started.html">Qiskit の始め方</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/basics/basics-of-quantum-information-ja.html">量子情報の基礎</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/general-formation-of-quantum-information/general-formation-of-quantum-information-ja.html">量子情報の一般的定式化</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/utility-scale-quantum-computing/overview-ja.html">ユーティリティー・スケール量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../iqp_documents.html">IBM Quantum Plaform 教材 日本語訳</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://www.ibm.com/think/author/ryuki-tachibana">IBM Research Blog 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_ja.html">(旧) Qiskitテキストブック 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_new_ja.html">(旧)Qiskitテキストブック(Qiskitコース) 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_documents_ja.html">(旧) Qiskitドキュメント・チュートリアル 日本語版リンク集</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/ibm-quantum-challenge-textbook/intro.html">IBM Quantum Challengeで学ぶ量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qgss_ja.html">Qiskit Global Summer School （Qiskit夏の学校） 資料 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quantum_tokyo_materials.html">Quantum Tokyo 過去イベント資料</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../events.html">Qiskitコミュニティー関連イベント案内</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools.html">その他： IBM Quantum の便利なツール</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction/issues/new?title=Issue%20on%20page%20%2Fcourses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes_ja.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-codes_ja.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>スタビライザー符号</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">スタビライザー符号の定義</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">例</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">3ビット反復符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">修正版3ビット反復符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shor">9量子ビットのShor符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steane">7量子ビットのSteane符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">5量子ビット符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">1次元のスタビライザー符号</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">符号空間の次元</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">クリフォード演算と符号化</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">クリフォード演算</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">スタビライザー符号の符号化回路</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">エラーの検出</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">エラー検出の場合分け</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">スタビライザー符号の距離</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">エラーの訂正</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>スタビライザー符号<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>ここからは、スタビライザー符号を一般的に定義します。
+また、その基本的な性質と仕組みについても説明します。これには、これらの符号を使って状態をどのように符号化するか、エラーをどのように検出・訂正するかが含まれます。</p>
+<section id="id2">
+<h2>スタビライザー符号の定義<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p><span class="math notranslate nohighlight">\(n\)</span> 量子ビットのスタビライザー符号は、<span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算のリスト <span class="math notranslate nohighlight">\(P_1,\ldots,P_r\)</span> によって指定されます。
+この文脈では、これらの演算は <em>スタビライザー生成元</em> と呼ばれ、次の3つの性質を満たさなければなりません。</p>
+<ol class="arabic">
+<li><p>スタビライザー生成元はすべて互いに <em>可換</em> である。</p>
+<div class="math notranslate nohighlight">
+\[
+   P_j P_k = P_k P_j \qquad \text{(for all $j,k\in\{1,\ldots,r\}$)}
+   \]</div>
+</li>
+<li><p>スタビライザー生成元は <em>極小生成系</em> をなす。</p>
+<div class="math notranslate nohighlight">
+\[
+   P_k \notin \langle P_1,\ldots,P_{k-1},P_{k+1},\ldots,P_r\rangle \qquad \text{(for all $k\in\{1,\ldots,r\}$)}
+   \]</div>
+</li>
+<li><p>すべてのスタビライザー生成元によって固定される量子状態ベクトルが少なくとも1つ存在する。</p>
+<div class="math notranslate nohighlight">
+\[
+   -\mathbb{I}^{\otimes n} \notin \langle P_1,\ldots, P_r\rangle
+   \]</div>
+<p>（すべてのスタビライザー生成元によって固定される量子状態ベクトル <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span>、つまり <span class="math notranslate nohighlight">\(P_1 \vert\psi\rangle = \cdots = P_r \vert\psi\rangle = \vert\psi\rangle\)</span> を満たすものが存在することが、<span class="math notranslate nohighlight">\(-\mathbb{I}^{\otimes n} \notin \langle P_1,\ldots, P_r\rangle\)</span> と等価であることは自明ではありません。しかし実際にそうなっており、その理由はこのレッスンの少し後で見ます。）</p>
+</li>
+</ol>
+<p>このようなリスト <span class="math notranslate nohighlight">\(P_1,\ldots,P_r\)</span> があるとすると、これらのスタビライザー生成元によって定まる <em>符号空間</em> とは、これら <span class="math notranslate nohighlight">\(r\)</span> 個のスタビライザー生成元すべてによって固定される <span class="math notranslate nohighlight">\(n\)</span> 量子ビットの量子状態ベクトルをすべて含む部分空間 <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> のことです。</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{C} = \bigl\{ \vert\psi\rangle \,:\, P_1 \vert\psi\rangle = \cdots = P_r \vert\psi\rangle = \vert\psi\rangle \bigr\}
+\]</div>
+<p>この部分空間内の量子状態ベクトルこそが、量子状態の <em>有効な符号化</em> とみなせるものです。
+符号化の実際の手順については後で説明します。</p>
+<p>最後に、スタビライザー生成元 <span class="math notranslate nohighlight">\(P_1, \ldots, P_r\)</span> によって定まる符号の <em>スタビライザー</em> とは、これらの演算によって生成される集合のことです。</p>
+<div class="math notranslate nohighlight">
+\[
+\langle P_1,\ldots,P_r\rangle.
+\]</div>
+<p>スタビライザー符号を考える自然な方法は、スタビライザー生成元をオブザーバブルとみなし、これらのオブザーバブルに対応する測定の結果をまとめてエラーシンドロームとして解釈することです。
+有効な符号化とは、測定結果が固有値としてすべて <span class="math notranslate nohighlight">\(+1\)</span> になることが保証されている <span class="math notranslate nohighlight">\(n\)</span> 量子ビットの量子状態ベクトルです。
+それ以外のシンドローム、つまり少なくとも1つの測定結果が <span class="math notranslate nohighlight">\(-1\)</span> になるシンドロームは、エラーが検出されたことを知らせます。</p>
+<p>まもなくいくつかの例を見ますが、その前に、スタビライザー生成元に課す3つの条件についていくつか述べておきます。</p>
+<p>1つ目の条件は、スタビライザー生成元をオブザーバブルとして解釈することを考えると自然なものです。この条件は、測定をどの順序で行っても関係ないことを意味するからです。オブザーバブルが可換なので、測定も可換になります。
+これは当然、スタビライザー符号にある種の代数的な制約を課し、その制約は符号の仕組みにとって重要です。</p>
+<p>2つ目の条件は、スタビライザー生成元が極小生成系をなすこと、つまり、どれか1つを取り除くとスタビライザーが小さくなることを要求します。
+厳密に言えば、この条件は <em>操作的な</em> 意味でのスタビライザー符号の仕組みにとって本当に必須というわけではありません。実際、次のレッスンで見るように、この条件を満たさないスタビライザー生成元の集合を考えることに意味がある場合もあります。
+しかし、スタビライザー符号を <em>解析</em> し、その性質を説明するためには、この条件が成り立っていると仮定します。
+要するに、この条件は、エラーシンドロームを得るために測定する各オブザーバブルが、冗長で他のスタビライザー生成元の測定から推測できる結果を生むのではなく、起こりうるエラーについての情報を <em>付け加える</em> ことを保証します。</p>
+<p>3つ目の条件は、すべてのスタビライザー生成元によって固定される非ゼロベクトルが少なくとも1つ存在することを要求するもので、これは <span class="math notranslate nohighlight">\(-\mathbb{I}^{\otimes n}\)</span> がスタビライザーに含まれないことと等価です。
+この条件が必要なのは、互いにすべて可換な <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算からなる極小生成系であって、すべての演算によって固定される非ゼロベクトルが存在しないようなものを選ぶことが実際に可能だからです。
+有効な符号化が存在しない「符号」には関心がないので、この条件を定義の一部として要求することで、この可能性を除外します。</p>
+</section>
+<section id="id3">
+<h2>例<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>以下は、小さな <span class="math notranslate nohighlight">\(n\)</span> に対するスタビライザー符号の例です。
+<span class="math notranslate nohighlight">\(n\)</span> がずっと大きくなりうるものを含め、さらに多くの例を次のレッスンで見ます。</p>
+<section id="id4">
+<h3>3ビット反復符号<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>3ビット反復符号はスタビライザー符号の一例であり、そのスタビライザー生成元は
+<span class="math notranslate nohighlight">\(Z \otimes Z \otimes \mathbb{I}\)</span> と <span class="math notranslate nohighlight">\(\mathbb{I} \otimes Z \otimes Z\)</span> です。</p>
+<p>これら2つのスタビライザー生成元が必要な条件を満たすことは簡単に確かめられます。
+まず、2つのスタビライザー生成元 <span class="math notranslate nohighlight">\(Z \otimes Z \otimes \mathbb{I}\)</span> と <span class="math notranslate nohighlight">\(\mathbb{I} \otimes Z \otimes Z\)</span> は互いに可換です。</p>
+<div class="math notranslate nohighlight">
+\[
+(Z \otimes Z \otimes \mathbb{I})(\mathbb{I} \otimes Z \otimes Z) = Z \otimes \mathbb{I} \otimes Z
+= (\mathbb{I} \otimes Z \otimes Z)(Z \otimes Z \otimes \mathbb{I})
+\]</div>
+<p>次に、（この場合はかなり自明に）極小生成系になっています。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+Z \otimes Z \otimes \mathbb{I} \notin \langle\mathbb{I} \otimes Z \otimes Z\rangle
+&amp; = \{\mathbb{I}\otimes\mathbb{I}\otimes\mathbb{I}, \mathbb{I} \otimes Z \otimes Z\}\\[1mm]
+\mathbb{I} \otimes Z \otimes Z \notin \langle Z \otimes Z \otimes \mathbb{I}\rangle
+&amp; = \{\mathbb{I}\otimes\mathbb{I}\otimes\mathbb{I}, Z \otimes Z \otimes \mathbb{I}\}
+\end{aligned}
+\end{split}\]</div>
+<p>そして3つ目に、<span class="math notranslate nohighlight">\(\vert 000\rangle\)</span> と <span class="math notranslate nohighlight">\(\vert 111\rangle\)</span>、およびこれらのベクトルの任意の線形結合が、<span class="math notranslate nohighlight">\(Z \otimes Z \otimes \mathbb{I}\)</span> と <span class="math notranslate nohighlight">\(\mathbb{I} \otimes Z \otimes Z\)</span> の両方によって固定されることはすでにわかっています。
+あるいは、定義にある等価な条件を使ってこれを結論づけることもできます。</p>
+<div class="math notranslate nohighlight">
+\[
+-\mathbb{I}\otimes\mathbb{I}\otimes\mathbb{I}\notin
+\langle Z \otimes Z \otimes \mathbb{I}, \mathbb{I} \otimes Z \otimes Z\rangle
+= \{
+  \mathbb{I}\otimes\mathbb{I}\otimes\mathbb{I},
+  Z\otimes Z\otimes\mathbb{I},
+  Z\otimes\mathbb{I}\otimes Z,
+  \mathbb{I}\otimes Z\otimes Z
+\}
+\]</div>
+<p>より複雑なスタビライザー符号では、これらの条件を確かめるのはずっと難しくなることがあります。</p>
+</section>
+<section id="id5">
+<h3>修正版3ビット反復符号<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>前のレッスンでは、3ビット反復符号を修正して、ビット反転エラーではなく位相反転エラーから守るようにできることを見ました。
+スタビライザー符号として、この新しい符号は簡単に記述できます。
+そのスタビライザー生成元は <span class="math notranslate nohighlight">\(X \otimes X \otimes \mathbb{I}\)</span> と <span class="math notranslate nohighlight">\(\mathbb{I} \otimes X \otimes X\)</span> です。</p>
+<p>今回は、スタビライザー生成元は <span class="math notranslate nohighlight">\(Z\otimes Z\)</span> オブザーバブルではなく <span class="math notranslate nohighlight">\(X\otimes X\)</span> オブザーバブルを表しているので、本質的には標準基底ではなくプラス／マイナス基底でのパリティ検査です。
+スタビライザー生成元に課される3つの条件は、通常の3ビット反復符号と同様の方針で簡単に確かめられます。</p>
+</section>
+<section id="shor">
+<h3>9量子ビットのShor符号<a class="headerlink" href="#shor" title="Link to this heading">#</a></h3>
+<p>以下は、スタビライザー生成元で表した9量子ビットのShor符号です。これもスタビライザー符号です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{gathered}
+Z \otimes Z \otimes \mathbb{I} \otimes
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I}\\[1mm]
+\mathbb{I} \otimes Z \otimes Z \otimes
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I}\\[1mm]
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes
+Z \otimes Z \otimes \mathbb{I} \otimes
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I}\\[1mm]
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes
+\mathbb{I} \otimes Z \otimes Z \otimes
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I}\\[1mm]
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes
+Z \otimes Z \otimes \mathbb{I}\\[1mm]
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes
+\mathbb{I} \otimes Z \otimes Z\\[1mm]
+X \otimes X \otimes X \otimes X \otimes X \otimes X \otimes
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I}\\[1mm]
+\mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I}\otimes
+X \otimes X \otimes X \otimes X \otimes X \otimes X
+\end{gathered}
+\end{split}\]</div>
+<p>この場合、基本的には3ビット反復符号の3つのコピーが、3量子ビットからなる3つのブロックそれぞれに1つずつあり、
+さらに最後の2つのスタビライザー生成元があります。これらは、この符号で位相反転を検出する回路を思わせる形をしています。</p>
+<p>最後の2つのスタビライザー生成元の別の考え方として、これらは位相反転用の3ビット反復符号と同じ形をしているが、<span class="math notranslate nohighlight">\(X\)</span> の代わりに <span class="math notranslate nohighlight">\(X\otimes X\otimes X\)</span> が用いられている、とみなすこともできます。これは、<span class="math notranslate nohighlight">\(X\otimes X\otimes X\)</span> が3ビット反復符号で符号化された論理量子ビットに対する <span class="math notranslate nohighlight">\(X\)</span> 演算に対応するという事実と整合しています。</p>
+<p>他の例に進む前に注意しておくと、スタビライザー符号をスタビライザー生成元のリストで記述する際には、テンソル積の記号を省略することがよくあります。そのほうが読みやすく、パターンも見やすくなる傾向があるからです。
+例えば、上の9量子ビットのShor符号のスタビライザー生成元は、テンソル積の記号を明示的に書かないと次のようになります。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccccccc}
+Z &amp; Z &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; Z &amp; Z &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+Z &amp; Z &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; Z &amp; Z &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+Z &amp; Z &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; Z &amp; Z\\[1mm]
+X &amp; X &amp; X &amp; X &amp; X &amp; X &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}&amp;
+X &amp; X &amp; X &amp; X &amp; X &amp; X
+\end{array}
+\end{split}\]</div>
+</section>
+<section id="steane">
+<h3>7量子ビットのSteane符号<a class="headerlink" href="#steane" title="Link to this heading">#</a></h3>
+<p>以下は、<em>7量子ビットのSteane符号</em> として知られるスタビライザー符号の別の例です。
+この符号にはいくつかの注目すべき特徴があり、このコースの残りのレッスンを通じて、ときどきこの符号に立ち返ります。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccccc}
+Z &amp; Z &amp; Z &amp; Z &amp; \mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} \\[1mm]
+Z &amp; Z &amp; \mathbb{I} &amp; \mathbb{I} &amp; Z &amp; Z &amp; \mathbb{I} \\[1mm]
+Z &amp; \mathbb{I} &amp; Z &amp; \mathbb{I} &amp; Z &amp; \mathbb{I} &amp; Z \\[1mm]
+X &amp; X &amp; X &amp; X &amp; \mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} \\[1mm]
+X &amp; X &amp; \mathbb{I} &amp; \mathbb{I} &amp; X &amp; X &amp; \mathbb{I} \\[1mm]
+X &amp; \mathbb{I} &amp; X &amp; \mathbb{I} &amp; X &amp; \mathbb{I} &amp; X
+\end{array}
+\end{split}\]</div>
+<p>ここでは、これが有効なスタビライザー符号であることだけを確認しておきましょう。
+<span class="math notranslate nohighlight">\(Z\)</span> はそれ自身と可換で、単位行列はあらゆるものと可換なので、最初の3つのスタビライザー生成元は明らかに互いに可換です。最後の3つのスタビライザー生成元についても状況は同様です。
+残っているのは、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元の1つ（つまり最初の3つのうちの1つ）と <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元の1つ（つまり最後の3つのうちの1つ）をとったとき、これら2つの生成元が可換であることを確かめることです。これは、9通りの組み合わせをすべて調べれば確かめられます。
+これらのどの場合も、<span class="math notranslate nohighlight">\(X\)</span> と <span class="math notranslate nohighlight">\(Z\)</span> のパウリ行列が同じ位置に並ぶ回数は常に偶数なので、<span class="math notranslate nohighlight">\(X\otimes X\)</span> と <span class="math notranslate nohighlight">\(Z\otimes Z\)</span> が可換であるのとまったく同じように、2つの生成元は可換になります。
+これは極小生成系でもあり、自明でない符号空間を定めます。これらの事実については各自で考えてみてください。</p>
+<p>7量子ビットのSteane符号は、1つの量子ビットを符号化し、1量子ビット上の任意のエラーを訂正できるという点で9量子ビットのShor符号と似ていますが、必要な量子ビットは9個ではなく7個だけです。</p>
+</section>
+<section id="id6">
+<h3>5量子ビット符号<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>1つの量子ビットを符号化して1量子ビット上の任意のエラーから守るのに必要な量子ビットの最小数は7ではありません。以下は、わずか5量子ビットでこれを実現するスタビライザー符号です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccc}
+X &amp; Z &amp; Z &amp; X &amp; \mathbb{I} \\[1mm]
+\mathbb{I} &amp; X &amp; Z &amp; Z &amp; X \\[1mm]
+X &amp; \mathbb{I} &amp; X &amp; Z &amp; Z \\[1mm]
+Z &amp; X &amp; \mathbb{I} &amp; X &amp; Z \\[1mm]
+\end{array}
+\end{split}\]</div>
+<p>この符号は通常 <em>5量子ビット符号</em> と呼ばれます。
+これは、任意の1量子ビットエラーを訂正できる量子誤り訂正符号の量子ビット数として最小のものです。</p>
+</section>
+<section id="id7">
+<h3>1次元のスタビライザー符号<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>以下はスタビライザー符号の別の例ですが、実際には量子ビットを1つも符号化しません。
+符号空間が1次元なのです。
+それでも、定義によれば有効なスタビライザー符号です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{cc}
+Z &amp; Z \\[1mm]
+X &amp; X
+\end{array}
+\end{split}\]</div>
+<p>具体的には、符号空間はeビット <span class="math notranslate nohighlight">\(\vert\phi^+\rangle\)</span> が張る1次元空間です。</p>
+<p>以下は関連する例で、符号空間がGHZ状態 <span class="math notranslate nohighlight">\((\vert 000\rangle + \vert 111\rangle)/\sqrt{2}\)</span> が張る1次元空間であるスタビライザー符号です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{cc}
+Z &amp; Z &amp; \mathbb{I} \\[1mm]
+\mathbb{I} &amp; Z &amp; Z \\[1mm]
+X &amp; X &amp; X
+\end{array}
+\end{split}\]</div>
+</section>
+</section>
+<section id="id8">
+<h2>符号空間の次元<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p><span class="math notranslate nohighlight">\(n\)</span> 量子ビットのスタビライザー生成元 <span class="math notranslate nohighlight">\(P_1,\ldots,P_r\)</span> で記述されるスタビライザー符号があるとします。
+この符号についておそらく真っ先に思い浮かぶ疑問は、「何個の量子ビットを符号化するのか？」というものでしょう。</p>
+<p>この疑問には簡単な答えがあります。
+<span class="math notranslate nohighlight">\(n\)</span> 量子ビットのスタビライザー生成元 <span class="math notranslate nohighlight">\(P_1, \ldots, P_r\)</span> が定義の3つの要件（すなわち、スタビライザー生成元がすべて互いに可換であること、極小生成系であること、符号空間が空でないこと）を満たすと仮定すると、このスタビライザー符号の符号空間の次元は <span class="math notranslate nohighlight">\(2^{n-r}\)</span> でなければならず、したがってこの符号を使って <span class="math notranslate nohighlight">\(n-r\)</span> 個の量子ビットを符号化できます。</p>
+<p>直観的に言えば、この符号化に使える量子ビットは <span class="math notranslate nohighlight">\(n\)</span> 個あり、各スタビライザー生成元は、符号化できる量子ビットの数という点で、実質的に「量子ビットを1つ奪う」のです。
+これは、どの <em>エラー</em> を、あるいはいくつの <em>エラー</em> を検出・訂正できるかについての話ではなく、あくまで符号空間の次元についての主張であることに注意してください。</p>
+<p>例えば、3ビット反復符号と、その符号の位相反転エラー用の修正版のどちらについても、<span class="math notranslate nohighlight">\(n=3\)</span> 個の量子ビットと <span class="math notranslate nohighlight">\(r=2\)</span> 個のスタビライザー生成元があるので、これらの符号はそれぞれ1量子ビットを符号化できます。
+別の例として、5量子ビット符号を考えましょう。5個の量子ビットと4個のスタビライザー生成元があるので、やはり符号空間の次元は2であり、この符号を使って1量子ビットを符号化できることになります。
+最後の例として、スタビライザー生成元が <span class="math notranslate nohighlight">\(X\otimes X\)</span> と <span class="math notranslate nohighlight">\(Z\otimes Z\)</span> である符号は、状態 <span class="math notranslate nohighlight">\(\vert\phi^+\rangle\)</span> が張る1次元の符号空間をもちます。これは、<span class="math notranslate nohighlight">\(n=2\)</span> 個の量子ビットと <span class="math notranslate nohighlight">\(r=2\)</span> 個のスタビライザー生成元があることと整合しています。</p>
+<p>では、この事実をどのように証明できるかを見ていきましょう。
+最初のステップは、スタビライザー生成元が可換であり、すべてのパウリ演算がそれ自身の逆であることから、スタビライザーのすべての元が次の積として表せることに注目することです。</p>
+<div class="math notranslate nohighlight">
+\[
+P_1^{a_1} \cdots P_r^{a_r},
+\]</div>
+<p>ここで、<span class="math notranslate nohighlight">\(a_1,\ldots,a_r\in\{0,1\}\)</span> です。
+同じことですが、スタビライザーの各元は、スタビライザー生成元のある部分集合を掛け合わせることで得られます。
+実際、<span class="math notranslate nohighlight">\(\{P_1,\ldots,P_r\}\)</span> が極小生成系であるという条件により、スタビライザーのすべての元はこのように <em>一意に</em> 表すことができます。</p>
+<p>次に、各 <span class="math notranslate nohighlight">\(k\in\{1,\ldots,r\}\)</span> について、<span class="math notranslate nohighlight">\(\Pi_k\)</span> を <span class="math notranslate nohighlight">\(P_k\)</span> の固有値 <span class="math notranslate nohighlight">\(+1\)</span> の固有ベクトルの空間への射影と定義します。
+これらの射影は、対応するパウリ演算と恒等演算を次のように平均することで得られます。</p>
+<div class="math notranslate nohighlight">
+\[
+\Pi_k = \frac{\mathbb{I}^{\otimes n} + P_k}{2}
+\]</div>
+<p>符号空間 <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> は、<span class="math notranslate nohighlight">\(r\)</span> 個のスタビライザー生成元 <span class="math notranslate nohighlight">\(P_1,\ldots,P_r\)</span> すべてによって固定される、同じことですが <span class="math notranslate nohighlight">\(r\)</span> 個の射影 <span class="math notranslate nohighlight">\(\Pi_1,\ldots,\Pi_r\)</span> すべてによって固定される、すべてのベクトルからなる部分空間です。</p>
+<p>スタビライザー生成元がすべて互いに可換であることから、射影 <span class="math notranslate nohighlight">\(\Pi_1,\ldots,\Pi_r\)</span> も可換でなければなりません。
+これにより、線形代数の次の事実を使うことができます。それは、これらの射影の <em>積</em> が、個々の射影に対応する部分空間の <em>共通部分</em> への射影であるという事実です。
+つまり、積 <span class="math notranslate nohighlight">\(\Pi_1\cdots\Pi_r\)</span> は符号空間 <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> への射影です。</p>
+<p>ここで、これらの射影の式を使って積 <span class="math notranslate nohighlight">\(\Pi_1\cdots\Pi_r\)</span> を展開すると、次の式が得られます。</p>
+<div class="math notranslate nohighlight">
+\[
+\Pi_1\cdots\Pi_r
+= \biggl(\frac{\mathbb{I}^{\otimes n} + P_1}{2}\biggr)\cdots\biggl(\frac{\mathbb{I}^{\otimes n} + P_r}{2}\biggr)
+= \frac{1}{2^r}\sum_{a_1,\ldots,a_r \in \{0,1\}} P_1^{a_1}\cdots P_r^{a_r}
+\]</div>
+<p>言葉で言えば、スタビライザー符号の符号空間への射影は、行列として、その符号のスタビライザーのすべての元にわたる <em>平均</em> に等しいということです。</p>
+<p>最後に、任意の部分空間の次元はその部分空間への射影のトレースに等しいという事実を使って、符号空間の次元を計算できます。
+したがって、符号空間 <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> の次元は次の式で与えられます。</p>
+<div class="math notranslate nohighlight">
+\[
+\operatorname{dim}(\mathcal{C}) =
+\operatorname{Tr}(\Pi_1\cdots\Pi_r) =
+\frac{1}{2^r} \sum_{a_1,\ldots,a_r \in \{0,1\}} \operatorname{Tr}(P_1^{a_1}\cdots P_r^{a_r})
+\]</div>
+<p>この式は、いくつかの基本的な事実を利用して評価できます。</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(P_1^0 \cdots P_r^0 = \mathbb{I}^{\otimes n}\)</span> であり、したがって次が成り立ちます。</p>
+<div class="math notranslate nohighlight">
+\[
+  \operatorname{Tr}(P_1^{0}\cdots P_r^{0}) = 2^n.
+  \]</div>
+</li>
+<li><p><span class="math notranslate nohighlight">\((a_1,\ldots,a_r) \neq (0,\ldots,0)\)</span> の場合、積 <span class="math notranslate nohighlight">\(P_1^{a_1}\cdots P_r^{a_r}\)</span> はパウリ演算の <span class="math notranslate nohighlight">\(\pm 1\)</span> 倍でなければなりません。しかし、<span class="math notranslate nohighlight">\(\mathbb{I}^{\otimes n}\)</span> が得られることはありません。これは集合 <span class="math notranslate nohighlight">\(\{P_1,\ldots,P_r\}\)</span> の極小性に矛盾するからです。また、<span class="math notranslate nohighlight">\(-\mathbb{I}^{\otimes n}\)</span> が得られることもありません。スタビライザー生成元に課す3つ目の条件がそれを禁じているからです。したがって、単位行列でないすべてのパウリ演算のトレースは0なので、次が得られます。</p>
+<div class="math notranslate nohighlight">
+\[
+  \operatorname{Tr}(P_1^{a_1}\cdots P_r^{a_r}) = 0.
+  \]</div>
+</li>
+</ul>
+<p>したがって、主張したとおり、符号空間の次元は <span class="math notranslate nohighlight">\(2^{n-r}\)</span> です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\operatorname{dim}(\mathcal{C}) &amp; =
+\frac{1}{2^r} \sum_{a_1,\ldots,a_r \in \{0,1\}} \operatorname{Tr}(P_1^{a_1}\cdots P_r^{a_r}) \\
+&amp; = \frac{1}{2^r} \operatorname{Tr}(P_1^{0}\cdots P_r^{0}) \\
+&amp; = 2^{n-r}.
+\end{aligned}
+\end{split}\]</div>
+<p>余談ですが、これで、<span class="math notranslate nohighlight">\(-\mathbb{I}^{\otimes n}\)</span> がスタビライザーに含まれないという仮定から、符号空間が少なくとも1つの量子状態ベクトルを含まなければならないことがわかります。
+なぜなら、いま確かめたように、この仮定から符号空間の次元が <span class="math notranslate nohighlight">\(2^{n-r}\)</span> であることが導かれ、これは0にはなりえないからです。
+逆向きの含意はたまたま自明です。<span class="math notranslate nohighlight">\(-\mathbb{I}^{\otimes n}\)</span> がスタビライザーに含まれていれば、この演算によって固定される非ゼロベクトルは存在しないので、符号空間が量子状態ベクトルを含むことはありえません。</p>
+</section>
+<section id="id9">
+<h2>クリフォード演算と符号化<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>次に、スタビライザー符号を使って量子ビットをどのように符号化できるかを簡単に説明しますが、そのためにはまず <em>クリフォード演算</em> を導入する必要があります。</p>
+<section id="id10">
+<h3>クリフォード演算<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>クリフォード演算とは、任意の個数の量子ビットに対するユニタリー演算で、次の限られたゲートの集合からなる量子回路で実装できるものです。</p>
+<ul class="simple">
+<li><p>アダマールゲート</p></li>
+<li><p><span class="math notranslate nohighlight">\(S\)</span> ゲート</p></li>
+<li><p>CNOTゲート</p></li>
+</ul>
+<p><span class="math notranslate nohighlight">\(T\)</span> ゲートは含まれておらず、トフォリゲートやフレドキンゲートも含まれていないことに注目してください。
+これらのゲートはリストに含まれていないだけでなく、実際、ここに挙げたゲートを使ってこれらのゲートを実装することはできません。これらはクリフォード演算ではないのです。
+一方、パウリ演算はアダマールゲートと <span class="math notranslate nohighlight">\(S\)</span> ゲートの列で実装できるので、クリフォード演算です。</p>
+<p>これはクリフォード演算の簡単な定義の仕方ですが、なぜこのように定義されるのか、またこの特定のゲートの集まりの何が特別なのかは説明していません。
+クリフォード演算がこのように定義される <em>本当の</em> 理由は、グローバル位相因子を除けば、クリフォード演算とは、共役によってパウリ演算を常にパウリ演算に変換するユニタリー演算にほかならないからです。
+より正確には、<span class="math notranslate nohighlight">\(n\)</span> 量子ビットのユニタリー演算 <span class="math notranslate nohighlight">\(U\)</span> が位相因子を除いてクリフォード演算と等価であるための必要十分条件は、<em>すべての</em> <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算 <span class="math notranslate nohighlight">\(P\)</span> に対して、</p>
+<div class="math notranslate nohighlight">
+\[
+U P U^{\dagger} = \pm Q
+\]</div>
+<p>がある <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算 <span class="math notranslate nohighlight">\(Q\)</span> について成り立つことです。</p>
+<p>（<span class="math notranslate nohighlight">\(U\)</span> がユニタリーで <span class="math notranslate nohighlight">\(P\)</span> と <span class="math notranslate nohighlight">\(Q\)</span> がパウリ演算であるとき、<span class="math notranslate nohighlight">\(\alpha\notin\{+1,-1\}\)</span> に対して <span class="math notranslate nohighlight">\(U P U^{\dagger} = \alpha Q\)</span> となることはありえないことに注意してください。
+これは、問題の等式の左辺の行列がユニタリーかつエルミートであり、右辺もユニタリーかつエルミートになるような <span class="math notranslate nohighlight">\(\alpha\)</span> の選択肢は <span class="math notranslate nohighlight">\(+1\)</span> と <span class="math notranslate nohighlight">\(-1\)</span> だけであるという事実から導かれます。）</p>
+<p><span class="math notranslate nohighlight">\(U\)</span> がアダマールゲート、<span class="math notranslate nohighlight">\(S\)</span> ゲート、CNOTゲートのいずれかである場合に、いま説明した共役の性質を確かめるのは簡単です。
+特に、アダマールゲートについては次のように簡単に確かめられます。</p>
+<div class="math notranslate nohighlight">
+\[
+H X H^{\dagger} = Z, \qquad
+H Y H^{\dagger} = -Y, \qquad
+H Z H^{\dagger} = X,
+\]</div>
+<p>また、<span class="math notranslate nohighlight">\(S\)</span> ゲートについても同様です。</p>
+<div class="math notranslate nohighlight">
+\[
+S X S^{\dagger} = Y, \qquad
+S Y S^{\dagger} = -X, \qquad
+S Z S^{\dagger} = Z.
+\]</div>
+<p>CNOTゲートについては、確かめるべき2量子ビット上の単位行列でないパウリ演算が15個あります。
+もちろん、それらを1つずつ確かめることもできますが、前のレッスンで（回路の形で）挙げたCNOTゲートと <span class="math notranslate nohighlight">\(X\)</span> ゲートおよび <span class="math notranslate nohighlight">\(Z\)</span> ゲートの関係を、パウリ行列の乗法規則と組み合わせれば、近道で同じ結論に到達できます。</p>
+<p>アダマールゲート、<span class="math notranslate nohighlight">\(S\)</span> ゲート、CNOTゲートについてこの共役の性質が成り立つことがわかれば、これらのゲートで構成される <em>回路</em>、つまりすべてのクリフォード演算についてもそれが成り立つことが直ちに結論づけられます。</p>
+<p>逆向きの関係、すなわち、与えられたユニタリー演算 <span class="math notranslate nohighlight">\(U\)</span> がパウリ演算に対する共役の性質を満たすならば、それをアダマールゲート、<span class="math notranslate nohighlight">\(S\)</span> ゲート、CNOTゲートだけを使って（グローバル位相を除いて）実装できなければならないということを証明するのは、より難しくなります。
+このレッスンでは説明しませんが、これは正しいことです。</p>
+<p>クリフォード演算は量子計算に対して万能ではありません。量子ゲートの万能集合とは異なり、クリフォード演算で任意のユニタリー演算を望みの精度で近似することはできません。
+実際、与えられた <span class="math notranslate nohighlight">\(n\)</span> の値に対して、<span class="math notranslate nohighlight">\(n\)</span> 量子ビットのクリフォード演算は（位相因子を除いて）<em>有限</em> 個しかありません。
+また、標準基底状態にクリフォード演算を施した後に標準基底測定を行っても、古典アルゴリズムの届かない計算を行うことはできません。この形の計算は古典的に <em>効率よくシミュレート</em> できるからです。
+この事実は <em>Gottesman-Knillの定理</em> として知られています。</p>
+</section>
+<section id="id11">
+<h3>スタビライザー符号の符号化回路<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<p>スタビライザー符号はある次元の符号空間を定めますが、その符号空間をどのように使うかは自由に選べます。
+量子ビットをこの符号空間に特定の方法で符号化しなければならないという制約はありません。
+しかし、そうしたいと思えば、<em>クリフォード演算</em> を符号化回路として使うことが常に可能です。
+より正確には、<span class="math notranslate nohighlight">\(m\)</span> 個の量子ビットを <span class="math notranslate nohighlight">\(n\)</span> 個の量子ビットに符号化できる任意のスタビライザー符号について、ある <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのクリフォード演算 <span class="math notranslate nohighlight">\(U\)</span> が存在し、任意の <span class="math notranslate nohighlight">\(m\)</span> 量子ビットの量子状態ベクトル <span class="math notranslate nohighlight">\(\vert\phi\rangle\)</span> に対して、</p>
+<div class="math notranslate nohighlight">
+\[
+\vert\psi\rangle = U \bigl(\vert 0^{n-m} \rangle \otimes \vert \phi\rangle\bigr)
+\]</div>
+<p>がこの符号の符号空間内の量子状態ベクトルとなり、これを <span class="math notranslate nohighlight">\(\vert\phi\rangle\)</span> の符号化と解釈できます。</p>
+<p>これは好都合です。クリフォード演算は任意のユニタリー演算と比べて比較的単純であり、Gottesman-Knillの定理の証明に見られるものと同様の手法を使ってその実装を最適化する方法があるからです。
+その結果、スタビライザー符号を使って状態を符号化する回路は、決して大きくなりすぎる必要がありません。
+特に、<span class="math notranslate nohighlight">\(n\)</span> 量子ビットのスタビライザー符号の符号化は、<span class="math notranslate nohighlight">\(O(n^2/\log(n))\)</span> 個のゲートを要するクリフォード演算を使って常に実行できます。
+これは、<span class="math notranslate nohighlight">\(n\)</span> 量子ビット上の <em>すべての</em> クリフォード演算が、この大きさの回路で実装できるからです。</p>
+<p>例えば、以下は7量子ビットのSteane符号の符号化回路です。
+これは確かにクリフォード演算であり、実はこの回路には <span class="math notranslate nohighlight">\(S\)</span> ゲートすら必要ありません。</p>
+<p><img alt="7量子ビットのSteane符号のクリフォード符号化回路" src="learning/images/courses/foundations-of-quantum-error-correction/stabilizer-formalism/Steane-encoder.svg" /></p>
+</section>
+</section>
+<section id="id12">
+<h2>エラーの検出<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p>スタビライザー生成元 <span class="math notranslate nohighlight">\(P_1,\ldots, P_r\)</span> で記述される <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのスタビライザー符号では、エラーの検出は次のように行われます。</p>
+<p>エラーを検出するために、すべてのスタビライザー生成元をオブザーバブルとして測定します。
+スタビライザー生成元は <span class="math notranslate nohighlight">\(r\)</span> 個あるので、測定結果も <span class="math notranslate nohighlight">\(r\)</span> 個あり、それぞれが <span class="math notranslate nohighlight">\(+1\)</span> または <span class="math notranslate nohighlight">\(-1\)</span> です（<span class="math notranslate nohighlight">\(+1\)</span> を <span class="math notranslate nohighlight">\(0\)</span> に、<span class="math notranslate nohighlight">\(-1\)</span> を <span class="math notranslate nohighlight">\(1\)</span> にそれぞれ対応させることにすれば、2進値になります）。
+これら <span class="math notranslate nohighlight">\(r\)</span> 個の結果を、ベクトルまたは文字列としてまとめて <em>シンドローム</em> と解釈します。
+シンドローム <span class="math notranslate nohighlight">\((+1,\ldots,+1)\)</span> はエラーが検出されなかったことを示し、シンドロームのどこかに少なくとも1つ <span class="math notranslate nohighlight">\(-1\)</span> があれば、エラーが検出されたことを示します。</p>
+<p>特に、<span class="math notranslate nohighlight">\(E\)</span> を仮想的なエラーを表す <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算とします。
+（ちなみに、エラーとしてパウリ演算だけを考えているのは、エラーの離散化が、9量子ビットのShor符号の場合と同じように任意のスタビライザー符号でも機能するからです。）
+<span class="math notranslate nohighlight">\(E\)</span> がエラーとして検出されるかどうかを決める3つの場合があります。</p>
+<section id="id13">
+<h3>エラー検出の場合分け<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>演算 <span class="math notranslate nohighlight">\(E\)</span> がスタビライザーの元に比例する場合。</p>
+<div class="math notranslate nohighlight">
+\[
+   E = \pm Q \; \text{for some}\; Q \in \langle P_1,\ldots,P_r\rangle
+   \]</div>
+<p>この場合、<span class="math notranslate nohighlight">\(E\)</span> はすべてのスタビライザー生成元と可換でなければならないので、シンドローム <span class="math notranslate nohighlight">\((+1,\ldots,+1)\)</span> が得られます。つまり、<span class="math notranslate nohighlight">\(E\)</span> はエラーとして検出されません。</p>
+</li>
+<li><p>演算 <span class="math notranslate nohighlight">\(E\)</span> はスタビライザーの元に比例しないが、それでもすべてのスタビライザー生成元と可換である場合。</p>
+<div class="math notranslate nohighlight">
+\[
+   E\neq \pm Q\; \text{for} \; Q \in \langle P_1,\ldots,P_r\rangle, \;\text{but}\;
+   E P_k = P_k E \;\text{for every}\; k\in\{1,\ldots,r\}
+   \]</div>
+<p>これは、符号空間内のベクトルを何らかの自明でない形で変化させるエラーです。しかし、<span class="math notranslate nohighlight">\(E\)</span> はすべてのスタビライザー生成元と可換なので、シンドロームは <span class="math notranslate nohighlight">\((+1,\ldots,+1)\)</span> となり、<span class="math notranslate nohighlight">\(E\)</span> はこの符号では検出されません。</p>
+</li>
+<li><p>演算 <span class="math notranslate nohighlight">\(E\)</span> が少なくとも1つのスタビライザー生成元と反可換である場合。</p>
+<div class="math notranslate nohighlight">
+\[
+   P_k E = -E P_k \; \text{for at least one} \; k\in\{1,\ldots,r\}
+   \]</div>
+<p>シンドロームは <span class="math notranslate nohighlight">\((+1,\ldots,+1)\)</span> とは異なるので、エラー <span class="math notranslate nohighlight">\(E\)</span> はこの符号によって検出されます。</p>
+</li>
+</ol>
+<p>1つ目の場合、エラー <span class="math notranslate nohighlight">\(E\)</span> は問題になりません。この演算は、無関係なグローバル位相を加える可能性を除けば、符号空間内のベクトルに対して何もしないからです。すべての符号化状態 <span class="math notranslate nohighlight">\(\ket{\psi}\)</span> に対して <span class="math notranslate nohighlight">\(E \ket{\psi} = \pm\ket{\psi}\)</span> が成り立ちます。本質的に、これは実際にはエラーではありません。<span class="math notranslate nohighlight">\(E\)</span> がもちうる自明でない作用はすべて符号空間の外で起こるからです。したがって、<span class="math notranslate nohighlight">\(E\)</span> がエラーとして検出されないのは好都合です。それに対して何もする必要がないからです。</p>
+<p>2つ目の場合は、直観的に言えば、悪い場合です。
+シンドロームのどこかに <span class="math notranslate nohighlight">\(-1\)</span> を出現させてエラーを知らせるのは、エラーとスタビライザー生成元の <em>反可換性</em> ですが、この場合にはそれが起こりません。
+つまり、符号空間内のベクトルを確かに何らかの自明でない形で変化させるエラー <span class="math notranslate nohighlight">\(E\)</span> があるのに、それがこの符号では検出されないのです。
+例えば、3ビット反復符号では、演算 <span class="math notranslate nohighlight">\(E = X\otimes X\otimes X\)</span> がこの種類に当てはまります。</p>
+<p>このようなエラー <span class="math notranslate nohighlight">\(E\)</span> が符号空間内のあるベクトルを自明でない形で変化させなければならないことは、次のように論じることができます。
+<span class="math notranslate nohighlight">\(E\)</span> が <span class="math notranslate nohighlight">\(P_1,\ldots,P_r\)</span> と可換であるがスタビライザーの元には比例しないという仮定から、<span class="math notranslate nohighlight">\(P_1,\ldots,P_r\)</span> とともに <span class="math notranslate nohighlight">\(E\)</span> をスタビライザー生成元として加えれば、新しい有効なスタビライザー符号が得られると結論できます。
+しかし、この新しい符号の符号空間の次元は元の符号空間の半分しかないので、元の符号空間に対する <span class="math notranslate nohighlight">\(E\)</span> の作用は恒等演算に比例しえないと結論できます。</p>
+<p>3つの場合の最後、すなわちエラー <span class="math notranslate nohighlight">\(E\)</span> が少なくとも1つのスタビライザー生成元と反可換である場合には、
+シンドロームのどこかに少なくとも1つ <span class="math notranslate nohighlight">\(-1\)</span> があり、何かがおかしいことを示します。
+すでに説明したように、一般にシンドロームは <span class="math notranslate nohighlight">\(E\)</span> を一意に特定するわけではないので、各シンドロームに対して訂正演算を選ぶ必要がやはりあり、その訂正演算がエラー <span class="math notranslate nohighlight">\(E\)</span> を訂正できるかどうかはわかりません。
+このステップについては、まもなくこのレッスンの最後の部分で説明します。</p>
+</section>
+<section id="id14">
+<h3>スタビライザー符号の距離<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<p>用語について言っておくと、スタビライザー符号の <em>距離</em> と言うとき、それは上の2つ目の種類に当てはまるパウリ演算 <span class="math notranslate nohighlight">\(E\)</span>、つまり符号空間を何らかの自明でない形で変化させるにもかかわらず符号がそれを検出しないものの <em>最小の重み</em> を意味します。
+二重の角括弧を使って、あるスタビライザー符号が <span class="math notranslate nohighlight">\([[n,m,d]]\)</span> スタビライザー符号であると言うとき、それは次のことを意味します。</p>
+<ol class="arabic simple">
+<li><p>符号化の長さは <span class="math notranslate nohighlight">\(n\)</span> 量子ビットであり、</p></li>
+<li><p>この符号は <span class="math notranslate nohighlight">\(m\)</span> 個の量子ビットを符号化でき、</p></li>
+<li><p>符号の距離は <span class="math notranslate nohighlight">\(d\)</span> である。</p></li>
+</ol>
+<p>例として、7量子ビットのSteane符号を考えましょう。
+この符号のスタビライザー生成元は次のとおりです。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccccc}
+Z &amp; Z &amp; Z &amp; Z &amp; \mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} \\[1mm]
+Z &amp; Z &amp; \mathbb{I} &amp; \mathbb{I} &amp; Z &amp; Z &amp; \mathbb{I} \\[1mm]
+Z &amp; \mathbb{I} &amp; Z &amp; \mathbb{I} &amp; Z &amp; \mathbb{I} &amp; Z \\[1mm]
+X &amp; X &amp; X &amp; X &amp; \mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} \\[1mm]
+X &amp; X &amp; \mathbb{I} &amp; \mathbb{I} &amp; X &amp; X &amp; \mathbb{I} \\[1mm]
+X &amp; \mathbb{I} &amp; X &amp; \mathbb{I} &amp; X &amp; \mathbb{I} &amp; X
+\end{array}
+\end{split}\]</div>
+<p>この符号の距離は3であり、これは次のように論じることができます。</p>
+<p>まず、重みが高々2の任意のパウリ演算 <span class="math notranslate nohighlight">\(E\)</span> を考え、この演算が6つのスタビライザー生成元すべてと可換であるとします。
+<span class="math notranslate nohighlight">\(E\)</span> は恒等演算でなければならないと結論します。恒等演算は（いつものように）スタビライザーの元です。
+これにより、符号の距離が2より真に大きいことが示されます。
+特に、<span class="math notranslate nohighlight">\(E\)</span> が次の形をしているとします。</p>
+<div class="math notranslate nohighlight">
+\[
+E = P \otimes Q \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I} \otimes \mathbb{I}
+\]</div>
+<p>ここで、<span class="math notranslate nohighlight">\(P\)</span> と <span class="math notranslate nohighlight">\(Q\)</span> は単位行列でない可能性のあるパウリ行列です。
+これは1つの場合にすぎず、<span class="math notranslate nohighlight">\(E\)</span> のテンソル因子のうち単位行列でないパウリ行列が現れうる他のすべての位置についても以下の議論を繰り返す必要がありますが、議論はどの位置についても本質的に同じです。</p>
+<p>演算 <span class="math notranslate nohighlight">\(E\)</span> は6つのスタビライザー生成元すべてと可換なので、特に次の2つと可換です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{gathered}
+Z \otimes \mathbb{I} \otimes Z \otimes \mathbb{I} \otimes Z \otimes \mathbb{I} \otimes Z\\[1mm]
+X \otimes \mathbb{I} \otimes X \otimes \mathbb{I} \otimes X \otimes \mathbb{I} \otimes X
+\end{gathered}
+\end{split}\]</div>
+<p>エラー <span class="math notranslate nohighlight">\(E\)</span> のテンソル因子 <span class="math notranslate nohighlight">\(Q\)</span> は、これら2つのスタビライザー生成元のどちらにおいても単位行列と同じ位置にあります（これがこの2つを選んだ理由です）。
+<span class="math notranslate nohighlight">\(E\)</span> の右側の5つの位置には単位行列があるので、<span class="math notranslate nohighlight">\(P\)</span> は <span class="math notranslate nohighlight">\(X\)</span> とも <span class="math notranslate nohighlight">\(Z\)</span> とも可換でなければならないと結論できます。そうでなければ、<span class="math notranslate nohighlight">\(E\)</span> は2つの生成元のどちらかと反可換になってしまうからです。
+しかし、<span class="math notranslate nohighlight">\(X\)</span> と <span class="math notranslate nohighlight">\(Z\)</span> の両方と可換なパウリ行列は単位行列だけなので、<span class="math notranslate nohighlight">\(P = \mathbb{I}\)</span> です。</p>
+<p>これがわかったので、左から2番目の位置に <span class="math notranslate nohighlight">\(X\)</span> と <span class="math notranslate nohighlight">\(Z\)</span> をもつ別の2つのスタビライザー生成元を選べば、同様の結論 <span class="math notranslate nohighlight">\(Q = \mathbb{I}\)</span> が得られます。
+したがって、<span class="math notranslate nohighlight">\(E\)</span> は恒等演算です。</p>
+<p>よって、重みが高々2のエラーがこの符号で検出されないことはありえません。ただし、そのエラーが恒等演算（スタビライザーに含まれるので、実際にはエラーではありません）である場合は除きます。
+一方、これら6つのスタビライザー生成元すべてと可換であるがスタビライザーの元には比例しない重み3のパウリ演算は存在します。例えば、<span class="math notranslate nohighlight">\(\mathbb{I}\otimes\mathbb{I}\otimes\mathbb{I}\otimes\mathbb{I}\otimes X\otimes X\otimes X\)</span>
+や <span class="math notranslate nohighlight">\(\mathbb{I}\otimes\mathbb{I}\otimes\mathbb{I}\otimes\mathbb{I}\otimes Z\otimes Z\otimes Z\)</span> です。
+これにより、主張したとおり、この符号の距離が3であることが確立されます。</p>
+</section>
+</section>
+<section id="id15">
+<h2>エラーの訂正<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<p>このレッスンで議論する最後のトピックは、スタビライザー符号におけるエラーの <em>訂正</em> です。
+いつものように、n量子ビットのスタビライザー生成元 <span class="math notranslate nohighlight">\(P_1, \ldots, P_r\)</span> で指定されるスタビライザー符号があるとします。</p>
+<p>この符号を使って符号化された状態に影響しうるエラーとしての <span class="math notranslate nohighlight">\(n\)</span> 量子ビットのパウリ演算は、それがどのシンドロームを出現させるかに応じて、同じ大きさの集まりに分割されます。
+相異なるシンドロームは <span class="math notranslate nohighlight">\(2^r\)</span> 個、パウリ演算は <span class="math notranslate nohighlight">\(4^n\)</span> 個あるので、各シンドロームを引き起こすパウリ演算は <span class="math notranslate nohighlight">\(4^n/2^r\)</span> 個あることになります。
+これらのエラーのどれもが、対応するシンドロームの原因となりえます。</p>
+<p>しかし、各シンドロームを引き起こす <span class="math notranslate nohighlight">\(4^n/2^r\)</span> 個のパウリ演算の中には、等価とみなすべきものがあります。
+特に、2つのパウリ演算の積がスタビライザーの元に比例するならば、それら2つの演算はエラーとして実質的に等価です。</p>
+<p>別の言い方をすれば、エラー <span class="math notranslate nohighlight">\(E\)</span> を訂正しようとして訂正演算 <span class="math notranslate nohighlight">\(C\)</span> を適用するとき、合成 <span class="math notranslate nohighlight">\(CE\)</span> がスタビライザーの元に比例する限り、この訂正は成功します。
+スタビライザーには <span class="math notranslate nohighlight">\(2^r\)</span> 個の元があるので、各訂正演算 <span class="math notranslate nohighlight">\(C\)</span> は <span class="math notranslate nohighlight">\(2^r\)</span> 個の異なるパウリエラーを訂正することになります。
+したがって、エラーとみなしたパウリ演算のうち、各シンドロームと整合する等価でないクラスが <span class="math notranslate nohighlight">\(4^{n-r}\)</span> 個残ります。</p>
+<p>つまり、<span class="math notranslate nohighlight">\(n=r\)</span> の場合（このときは自明な1次元の符号空間になります）を除けば、スタビライザー符号が検出するすべてのエラーを訂正することはできません。
+その代わりにしなければならないのは、各シンドロームに対して訂正演算を <em>1つ</em> だけ選び、そのシンドロームを引き起こす等価なエラーのクラスを1つだけ訂正できることを期待することです。</p>
+<p>各シンドロームに対してどの訂正演算を行うかを選ぶ自然な戦略の1つは、エラーとしてそのシンドロームを引き起こすパウリ演算のうち <em>重みが最小の</em> ものを選ぶことです。
+実際には、与えられたシンドロームと整合する最小重みのエラーとして同点の演算が複数ある場合もあり、その場合はどれを選んでもかまいません。
+考え方としては、重みの小さいパウリ演算ほど、測定されたシンドロームの説明として起こりやすいものを表しているということです。
+ノイズモデルによっては実際にはそうでない場合もあり、代わりの戦略の1つとして、選んだノイズモデルに基づいて、与えられたシンドロームを引き起こす最も <em>起こりやすい</em> エラーを計算するという方法があります。
+しかし、このレッスンでは単純にするために、最小重みの訂正だけを考えます。</p>
+<p>距離 <span class="math notranslate nohighlight">\(d\)</span> のスタビライザー符号では、測定されたシンドロームと整合する最小重みのパウリ演算を訂正演算として選ぶというこの戦略により、重みが <span class="math notranslate nohighlight">\(d\)</span> の半分より真に小さいエラー、言い換えれば重みが高々 <span class="math notranslate nohighlight">\((d-1)/2\)</span> のエラーを常に訂正できます。
+これにより、例えば7量子ビットのSteane符号は重み1の任意のパウリエラーを訂正でき、エラーの離散化により、Steane符号は1量子ビット上の任意のエラーを訂正できることがわかります。</p>
+<p>これがどのように機能するかを理解するために、次の図を考えましょう。
+左の円は、シンドローム <span class="math notranslate nohighlight">\((+1,\ldots,+1)\)</span> を与えるすべてのパウリ演算を表しています。これは、エラーが起きておらず何も問題がないことを示唆するシンドロームです。
+これらの演算の中には、スタビライザーの元（より正確には、スタビライザーの元に <em>比例する</em> 演算）があり、また、符号空間を何らかの形で変化させるにもかかわらず符号によって検出されない自明でないエラーもあります。
+距離の定義により、この種類に属するすべてのパウリ演算の重みは少なくとも <span class="math notranslate nohighlight">\(d\)</span> でなければなりません。<span class="math notranslate nohighlight">\(d\)</span> はこれらの演算の最小の重みとして定義されているからです。</p>
+<p>右の円は、別のシンドローム <span class="math notranslate nohighlight">\(s\neq(+1,\ldots,+1)\)</span> を与えるパウリ演算を表しており、これから考える、重みが <span class="math notranslate nohighlight">\(d/2\)</span> より真に小さいエラー <span class="math notranslate nohighlight">\(E\)</span> もここに含まれます。</p>
+<p><img alt="最小重みのエラー訂正の図" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/stabilizer-formalism/lowest-weight-correction.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>シンドローム <span class="math notranslate nohighlight">\(s\)</span> に対して選ばれる訂正演算 <span class="math notranslate nohighlight">\(C\)</span> は、図の右の円で表される集まりの中で重みが最小のパウリ演算（同点の場合はそのうちのどれか1つ）です。
+したがって、<span class="math notranslate nohighlight">\(C = E\)</span> である可能性もありますが、必ずしもそうとは限りません。
+しかし、確実に言えるのは、<span class="math notranslate nohighlight">\(C\)</span> の重みが <span class="math notranslate nohighlight">\(E\)</span> の重みより大きくなることはないということです。<span class="math notranslate nohighlight">\(C\)</span> はこの集まりの演算の中で最小の重みをもつからです。したがって、<span class="math notranslate nohighlight">\(C\)</span> の重みは <span class="math notranslate nohighlight">\(d/2\)</span> より真に小さくなります。</p>
+<p>では、エラー <span class="math notranslate nohighlight">\(E\)</span> が起きた後に得られた状態に訂正演算 <span class="math notranslate nohighlight">\(C\)</span> を適用すると何が起こるかを考えましょう。
+元の符号化が <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> であったとすると、残るのは <span class="math notranslate nohighlight">\(CE\vert\psi\rangle\)</span> です。
+目標は、<span class="math notranslate nohighlight">\(CE\)</span> がスタビライザーの元に比例することを示すことです。これは、訂正が成功し、（グローバル位相を除いて）元の符号化状態 <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> が残ることを意味します。</p>
+<p>まず、<span class="math notranslate nohighlight">\(E\)</span> と <span class="math notranslate nohighlight">\(C\)</span> は同じシンドロームを引き起こすので、合成 <span class="math notranslate nohighlight">\(CE\)</span> はすべてのスタビライザー生成元と可換でなければなりません。
+特に、<span class="math notranslate nohighlight">\(P_k\)</span> がスタビライザー生成元のいずれかであれば、</p>
+<div class="math notranslate nohighlight">
+\[
+P_k E = \alpha E P_k
+\quad\text{and}\quad
+P_k C = \alpha C P_k
+\]</div>
+<p>が同じ値 <span class="math notranslate nohighlight">\(\alpha\in\{+1,-1\}\)</span> について成り立たなければなりません。これは、<span class="math notranslate nohighlight">\(C\)</span> と <span class="math notranslate nohighlight">\(E\)</span> の両方が生成するシンドローム <span class="math notranslate nohighlight">\(s\)</span> の <span class="math notranslate nohighlight">\(k\)</span> 番目の成分だからです。
+よって、</p>
+<div class="math notranslate nohighlight">
+\[
+P_k (CE) = \alpha C P_k E = \alpha^2 (CE) P_k = (CE) P_k,
+\]</div>
+<p>となるので、<span class="math notranslate nohighlight">\(P_k\)</span> は <span class="math notranslate nohighlight">\(CE\)</span> と可換です。
+したがって、<span class="math notranslate nohighlight">\(CE\)</span> はシンドローム <span class="math notranslate nohighlight">\((+1,\ldots,+1)\)</span> を生成するので、図の左の円に属することが示されました。</p>
+<p>次に、合成 <span class="math notranslate nohighlight">\(CE\)</span> の重みは <span class="math notranslate nohighlight">\(C\)</span> と <span class="math notranslate nohighlight">\(E\)</span> の重みの和以下でなければなりません。これはパウリ演算の積について少し考えればわかります。したがって、<span class="math notranslate nohighlight">\(CE\)</span> の重みは <span class="math notranslate nohighlight">\(d\)</span> より真に小さくなります。
+このことから、<span class="math notranslate nohighlight">\(CE\)</span> はこの符号のスタビライザーの元に比例することがわかり、これが示したかったことです。
+したがって、各シンドロームを生成するエラーの集合の最小重みの代表元を訂正演算として選ぶことで、符号の距離の半分より小さい重みをもつ任意のパウリエラーを訂正できることが保証されます。</p>
+<p>しかし、1つ問題があります。
+一般のスタビライザー符号では、与えられたシンドロームを引き起こす最小重みのパウリ演算を求めることは、計算量的に難しい問題です。
+（実際、これは古典符号についても成り立ちます。この文脈では、古典符号は、スタビライザー生成元のテンソル因子として <span class="math notranslate nohighlight">\(\mathbb{I}\)</span> と <span class="math notranslate nohighlight">\(Z\)</span> の行列だけが現れるスタビライザー符号とみなすことができます。）
+したがって、符号化のステップとは異なり、今回はクリフォード演算が助けてくれることはありません。</p>
+<p>解決策は、良い訂正を効率よく計算できる特定の符号を選ぶことですが、そのための簡単なレシピはありません。
+簡単に言えば、良い訂正演算を効率よく計算できるスタビライザー符号を考案することは、量子符号設計の技巧の一部なのです。
+次のレッスンでは、この技巧が発揮される様子を見ていきます。</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./courses/foundations-of-quantum-error-correction/stabilizer-formalism"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">スタビライザー符号の定義</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">例</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">3ビット反復符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">修正版3ビット反復符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shor">9量子ビットのShor符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steane">7量子ビットのSteane符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">5量子ビット符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">1次元のスタビライザー符号</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">符号空間の次元</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">クリフォード演算と符号化</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">クリフォード演算</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">スタビライザー符号の符号化回路</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">エラーの検出</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">エラー検出の場合分け</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">スタビライザー符号の距離</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">エラーの訂正</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Quantum Tokyo
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright Quantum Tokyo 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

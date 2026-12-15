@@ -1,0 +1,946 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CSS符号 &#8212; Quantum Tokyo</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'courses/foundations-of-quantum-error-correction/quantum-code-constructions/css-codes_ja';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Quantum Tokyo - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Quantum Tokyo - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../intro.html">
+                    Quantum Tokyo へようこそ
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">学習コンテンツ</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../get_started.html">Qiskit の始め方</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/basics/basics-of-quantum-information-ja.html">量子情報の基礎</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/general-formation-of-quantum-information/general-formation-of-quantum-information-ja.html">量子情報の一般的定式化</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/utility-scale-quantum-computing/overview-ja.html">ユーティリティー・スケール量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../iqp_documents.html">IBM Quantum Plaform 教材 日本語訳</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://www.ibm.com/think/author/ryuki-tachibana">IBM Research Blog 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_ja.html">(旧) Qiskitテキストブック 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_new_ja.html">(旧)Qiskitテキストブック(Qiskitコース) 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_documents_ja.html">(旧) Qiskitドキュメント・チュートリアル 日本語版リンク集</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/ibm-quantum-challenge-textbook/intro.html">IBM Quantum Challengeで学ぶ量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qgss_ja.html">Qiskit Global Summer School （Qiskit夏の学校） 資料 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quantum_tokyo_materials.html">Quantum Tokyo 過去イベント資料</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../events.html">Qiskitコミュニティー関連イベント案内</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools.html">その他： IBM Quantum の便利なツール</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction/issues/new?title=Issue%20on%20page%20%2Fcourses/foundations-of-quantum-error-correction/quantum-code-constructions/css-codes_ja.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/courses/foundations-of-quantum-error-correction/quantum-code-constructions/css-codes_ja.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>CSS符号</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">古典線形符号</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">例：3ビット反復符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">例：<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">古典線形符号の記述</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">CSS符号の定義</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">エラーの検出と訂正</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">CSS符号の符号空間</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="css">
+<h1>CSS符号<a class="headerlink" href="#css" title="Link to this heading">#</a></h1>
+<section id="id1">
+<h2>古典線形符号<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>古典誤り訂正符号は1940年代に初めて研究され、現在では多くの異なる符号が知られています。最もよく研究され使われている符号は、<em>線形符号</em> と呼ばれる符号のカテゴリーに属します。
+この文脈で「線形」という言葉が正確に何を意味するかはすぐあとで見ますが、現時点で線形符号とは何かを非常に簡単に表現するなら、たまたま古典的であるようなスタビライザー符号だと言えます。
+CSS符号は本質的には、古典線形符号の <em>組</em> を組み合わせて量子誤り訂正符号を作ったものです。
+そのため、以下の議論のために、古典線形符号に関するいくつかの基本的な事項を理解しておく必要があります。</p>
+<p>この議論全体を通じて、<span class="math notranslate nohighlight">\(\Sigma\)</span> を2進アルファベットとします。
+<em>古典線形符号</em> と言うとき、ある正の整数 <span class="math notranslate nohighlight">\(n\)</span> に対する長さ <span class="math notranslate nohighlight">\(n\)</span> の2進文字列の空でない集合 <span class="math notranslate nohighlight">\(\mathcal{C}\subseteq\Sigma^n\)</span> であって、ただ1つの基本的な性質を満たすものを意味します。その性質とは、
+<span class="math notranslate nohighlight">\(u\)</span> と <span class="math notranslate nohighlight">\(v\)</span> が <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> に含まれる2進文字列であれば、文字列 <span class="math notranslate nohighlight">\(u\oplus v\)</span> も <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> に含まれるというものです。
+ここで、<span class="math notranslate nohighlight">\(u\oplus v\)</span> は <span class="math notranslate nohighlight">\(u\)</span> と <span class="math notranslate nohighlight">\(v\)</span> のビットごとの排他的論理和を表します。これは
+「量子アルゴリズムの基礎」コースで何度も登場したものです。</p>
+<p>本質的には、古典誤り訂正符号が <em>線形</em> であると言うとき、長さ <span class="math notranslate nohighlight">\(n\)</span> の2進文字列を成分がすべて <span class="math notranslate nohighlight">\(0\)</span> または <span class="math notranslate nohighlight">\(1\)</span> である <span class="math notranslate nohighlight">\(n\)</span> 次元ベクトルとみなし、符号自体が線形部分空間をなすことを要求しています。
+ただし、実数や複素数上の通常のベクトルの加法ではなく、<span class="math notranslate nohighlight">\(2\)</span> を法とする加法を使います。これは単に排他的論理和のことです。
+つまり、2つの <em>符号語</em> <span class="math notranslate nohighlight">\(u\)</span> と <span class="math notranslate nohighlight">\(v\)</span> があるとき、すなわち <span class="math notranslate nohighlight">\(u\)</span> と <span class="math notranslate nohighlight">\(v\)</span> が <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> に含まれる2進文字列であるとき、2を法とする <span class="math notranslate nohighlight">\(u + v\)</span>、つまり <span class="math notranslate nohighlight">\(u\oplus v\)</span> もまた <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> の符号語でなければなりません。
+特に、この含意は <span class="math notranslate nohighlight">\(u = v\)</span> の場合でも成り立たなければならないことに注意してください。
+任意の文字列とそれ自身とのビットごとの排他的論理和はすべてゼロの文字列になるので、このことから <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> はすべてゼロの文字列 <span class="math notranslate nohighlight">\(0^n\)</span> を含まなければならないことがわかります。</p>
+<section id="id2">
+<h3>例：3ビット反復符号<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>3ビット反復符号は古典線形符号の一例です。
+具体的には <span class="math notranslate nohighlight">\(\mathcal{C} = \{000,111\}\)</span> なので、線形性の条件に関して、<span class="math notranslate nohighlight">\(u\)</span> の選び方は2通り、<span class="math notranslate nohighlight">\(v\)</span> の選び方も2通りしかありません。
+4通りの組を順に調べれば、ビットごとの排他的論理和をとると常に符号語が得られることは簡単に確かめられます。</p>
+<div class="math notranslate nohighlight">
+\[
+000 \oplus 000 = 000, \quad
+000 \oplus 111 = 111, \quad
+111 \oplus 000 = 111, \quad
+111 \oplus 111 = 000.
+\]</div>
+</section>
+<section id="id3">
+<h3>例：<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>古典線形符号のもう1つの例として、<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号と呼ばれるものがあります。
+これは最初期に発見された古典誤り訂正符号の1つであり、次の長さ7の16個の2進文字列からなります。
+（<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号は、これらの文字列を反転させた符号を意味すると理解されることもありますが、ここではここに示した文字列を含む符号とします。）</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{cccc}
+0000000 &amp; 1100001 &amp; 1010010 &amp; 0110011\\[1mm]
+0110100 &amp; 1010101 &amp; 1100110 &amp; 0000111\\[1mm]
+1111000 &amp; 0011001 &amp; 0101010 &amp; 1001011\\[1mm]
+1001100 &amp; 0101101 &amp; 0011110 &amp; 1111111
+\end{array}
+\end{split}\]</div>
+<p>これらの文字列の選び方の背後には非常に単純な論理がありますが、このレッスンにとっては副次的なことなので、ここでは説明しません。
+今のところは、これが古典線形符号であること、すなわち、これらの文字列のうち任意の2つのXORをとると、常に符号に含まれる別の文字列になることがわかれば十分です。</p>
+<p>記法 <span class="math notranslate nohighlight">\([7,4,3]\)</span>（一重の角括弧）は、前のレッスンで述べたスタビライザー符号に対する二重の角括弧の記法と類似のことを意味しますが、ここでは古典線形符号に対するものです。
+具体的には、符号語は <span class="math notranslate nohighlight">\(7\)</span> ビットからなり、この符号を使って <span class="math notranslate nohighlight">\(4\)</span> ビットを符号化でき（符号語が <span class="math notranslate nohighlight">\(16 = 2^4\)</span> 個あるため）、さらにこれは距離 <span class="math notranslate nohighlight">\(3\)</span> の符号です。つまり、任意の2つの異なる符号語は少なくとも <span class="math notranslate nohighlight">\(3\)</span> 箇所で異なっていなければならず、ある符号語を別の符号語に変えるには少なくとも <span class="math notranslate nohighlight">\(3\)</span> ビットを反転させなければなりません。
+これが距離 <span class="math notranslate nohighlight">\(3\)</span> の符号であるという事実から、この符号は1つまでのビット反転エラーを訂正できることがわかります。</p>
+</section>
+<section id="id4">
+<h3>古典線形符号の記述<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>先ほど挙げた例は古典線形符号のごく単純な例ですが、<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号でさえ、符号語を単に列挙しただけではやや不可解に見えます。
+古典線形符号を記述するには、もっと良い、より効率的な方法があります。次の2つの方法がその例です。</p>
+<ol class="arabic">
+<li><p><em>生成元</em>。古典線形符号を記述する1つの方法は、符号を <em>生成する</em> 符号語の極小なリストを使うことです。ここで生成するとは、これらの符号語のあらゆる部分集合をとってそれらのXORをとることで、符号全体が得られることを意味します。</p>
+<p>より詳しく言うと、文字列 <span class="math notranslate nohighlight">\(u_1,\ldots,u_m\in\Sigma^n\)</span> が古典線形符号 <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> を生成するとは、</p>
+<div class="math notranslate nohighlight">
+\[
+   \mathcal{C} = \bigl\{\alpha_1 u_1 \oplus \cdots \oplus \alpha_m u_m\,:\,\alpha_1,\ldots,\alpha_m\in\{0,1\}\bigr\},
+   \]</div>
+<p>が成り立つことです。ただし、<span class="math notranslate nohighlight">\(\alpha = 1\)</span> のときは <span class="math notranslate nohighlight">\(\alpha u = u\)</span>、<span class="math notranslate nohighlight">\(\alpha = 0\)</span> のときは <span class="math notranslate nohighlight">\(\alpha u = 0^n\)</span> と理解します。
+また、文字列のどれか1つを取り除くとより小さな符号が生成される場合に、このリストは <em>極小</em> であると言います。
+このような記述の自然な捉え方は、文字列を2値の成分を持つベクトルとみなしたうえで、集まり <span class="math notranslate nohighlight">\(\{u_1,\ldots,u_m\}\)</span> が部分空間としての <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> の <em>基底</em> をなすと考えることです。ただし、<span class="math notranslate nohighlight">\(2\)</span> を法として演算を行うベクトル空間で考えていることに注意してください。</p>
+</li>
+<li><p><em>パリティ検査</em>。
+古典線形符号を記述するもう1つの自然な方法は、<em>パリティ検査</em> によるものです。これは2進文字列の極小なリストであって、符号に含まれる文字列がちょうど、これらのパリティ検査文字列のすべてとの <em>2進ドット積</em> がゼロになる文字列であるようなものを意味します。（ビットごとの排他的論理和と同様に、2進ドット積も「量子アルゴリズムの基礎」で何度か登場しました。）</p>
+<p>つまり、文字列 <span class="math notranslate nohighlight">\(v_1,\ldots,v_r\in\Sigma^n\)</span> が古典線形符号 <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> のパリティ検査文字列であるとは、</p>
+<div class="math notranslate nohighlight">
+\[
+   \mathcal{C} = \bigl\{ u\in \Sigma^n\,:\, u\cdot v_1 = \cdots = u \cdot v_r = 0 \bigr\},
+   \]</div>
+<p>が成り立つことであり、どれか1つを取り除くとより大きな符号になる場合に、この文字列の集合は <em>極小</em> であると言います。
+これらがパリティ検査文字列と呼ばれるのは、<span class="math notranslate nohighlight">\(u\)</span> と <span class="math notranslate nohighlight">\(v\)</span> の2進ドット積がゼロになるのは、<span class="math notranslate nohighlight">\(v\)</span> が1を持つ位置にある <span class="math notranslate nohighlight">\(u\)</span> のビットのパリティが偶数であるとき、かつそのときに限るからです。
+したがって、文字列 <span class="math notranslate nohighlight">\(u\)</span> が符号 <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> に含まれるかどうかを判定するには、<span class="math notranslate nohighlight">\(u\)</span> のビットのある部分集合のパリティを検査すれば十分です。</p>
+<p>ここで注意すべき重要な点は、2進ドット積は形式的な意味での内積ではないということです。特に、2つの文字列の2進ドット積がゼロであっても、それは私たちが通常考える意味でそれらが直交していることを意味しません。たとえば、文字列 <span class="math notranslate nohighlight">\(11\)</span> とそれ自身との2進ドット積はゼロです。したがって、古典線形符号のパリティ検査文字列がそれ自体その符号に含まれることもありえます。</p>
+</li>
+</ol>
+<p>2進アルファベット上の古典線形符号に含まれる文字列の数は常に <span class="math notranslate nohighlight">\(2\)</span> のべき乗です。また、1つの古典線形符号を今述べた2つの異なる方法で記述した場合、常に <span class="math notranslate nohighlight">\(n = m + r\)</span> が成り立ちます。
+具体的には、<span class="math notranslate nohighlight">\(m\)</span> 個の生成元からなる極小な集合があれば、その符号は <span class="math notranslate nohighlight">\(m\)</span> ビットを符号化し、必然的に <span class="math notranslate nohighlight">\(2^m\)</span> 個の符号語を持ちます。
+また、<span class="math notranslate nohighlight">\(r\)</span> 個のパリティ検査文字列からなる極小な集合があれば、<span class="math notranslate nohighlight">\(2^{n-r}\)</span> 個の符号語を持ちます。
+したがって、生成元が1つ増えるごとに符号空間のサイズは2倍になり、パリティ検査文字列が1つ増えるごとに符号空間のサイズは半分になります。</p>
+<p>たとえば、3ビット反復符号は線形符号なので、これら2つの方法のどちらでも記述できます。
+具体的には、生成元としてうまくいく選び方は <span class="math notranslate nohighlight">\(111\)</span> の1つしかありません。
+あるいは、2つのパリティ検査文字列、たとえば <span class="math notranslate nohighlight">\(110\)</span> と <span class="math notranslate nohighlight">\(011\)</span> を使ってこの符号を記述することもできます（これはこの符号に関する以前の議論で見覚えがあるはずです）。また、パリティ検査文字列として <span class="math notranslate nohighlight">\(110\)</span> と <span class="math notranslate nohighlight">\(101\)</span>、あるいは <span class="math notranslate nohighlight">\(101\)</span> と <span class="math notranslate nohighlight">\(011\)</span> をとることもできます。（一般に、与えられた古典線形符号に対して、生成元やパリティ検査文字列は一意ではありません。）</p>
+<p>2つ目の例として、<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号を考えましょう。
+生成元のリストとしてうまくいく選び方の1つは次のとおりです。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{c}
+1111000\\[1mm]
+0110100\\[1mm]
+1010010\\[1mm]
+1100001
+\end{array}
+\end{split}\]</div>
+<p>そして、この符号のパリティ検査のリストの選び方の1つは次のとおりです。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{c}
+1111000\\[1mm]
+1100110\\[1mm]
+1010101
+\end{array}
+\end{split}\]</div>
+<p>ちなみに、ここでは、パリティ検査文字列が <em>すべて</em> それ自体この符号に含まれていることがわかります。</p>
+<p>古典線形符号について最後に1つ注意しておくと、これはスタビライザー形式とのつながりを示すものですが、パリティ検査文字列は、<span class="math notranslate nohighlight">\(Z\)</span> と恒等パウリ行列だけからなるスタビライザー生成元と等価です。
+たとえば、3ビット反復符号のパリティ検査文字列 <span class="math notranslate nohighlight">\(110\)</span> と <span class="math notranslate nohighlight">\(011\)</span> は、スタビライザー生成元 <span class="math notranslate nohighlight">\(Z\otimes Z\otimes \mathbb{I}\)</span> と <span class="math notranslate nohighlight">\(\mathbb{I}\otimes Z\otimes Z\)</span> にちょうど対応しており、これは前のレッスンでのパウリオブザーバブルに関する議論と整合しています。</p>
+</section>
+</section>
+<section id="id5">
+<h2>CSS符号の定義<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>CSS符号は、古典線形符号のある種の <em>組</em> を組み合わせて得られるスタビライザー符号です。
+これは任意の2つの古典線形符号に対してうまくいくわけではなく、2つの符号はある関係を満たしていなければなりません。
+それでも、この構成法は、75年以上にわたる古典符号理論に部分的に基づいて、量子誤り訂正符号の多くの可能性を開くものです。</p>
+<p>スタビライザー形式において、<span class="math notranslate nohighlight">\(Z\)</span> と恒等パウリ行列だけを含むスタビライザー生成元は、先ほど3ビット反復符号について見たように、パリティ検査と等価です。
+別の例として、<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号の次のパリティ検査文字列を考えましょう。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{c}
+1111000\\[1mm]
+1100110\\[1mm]
+1010101
+\end{array}
+\end{split}\]</div>
+<p>これらのパリティ検査文字列は、各 <span class="math notranslate nohighlight">\(1\)</span> を <span class="math notranslate nohighlight">\(Z\)</span> に、各 <span class="math notranslate nohighlight">\(0\)</span> を <span class="math notranslate nohighlight">\(\mathbb{I}\)</span> に置き換えることで得られる、次のスタビライザー生成元（テンソル積の記号を省略して書いています）に対応します。
+これらは7量子ビットのSteane符号の6つのスタビライザー生成元のうちの3つです。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccccc}
+Z &amp; Z &amp; Z &amp; Z &amp; \mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} \\[1mm]
+Z &amp; Z &amp; \mathbb{I} &amp; \mathbb{I} &amp; Z &amp; Z &amp; \mathbb{I} \\[1mm]
+Z &amp; \mathbb{I} &amp; Z &amp; \mathbb{I} &amp; Z &amp; \mathbb{I} &amp; Z
+\end{array}
+\end{split}\]</div>
+<p>このようなスタビライザー生成元、すなわちテンソル因子としてパウリ <span class="math notranslate nohighlight">\(Z\)</span> と恒等行列だけを持つものを <em><span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元</em> と呼ぶことにします。したがって、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元にはパウリ行列 <span class="math notranslate nohighlight">\(X\)</span> と <span class="math notranslate nohighlight">\(Y\)</span> は決して現れません。</p>
+<p>テンソル因子として <span class="math notranslate nohighlight">\(X\)</span> と恒等パウリ行列だけが現れるスタビライザー生成元を考えることもできます。
+このようなスタビライザー生成元は、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元と類似のものとみなせますが、標準基底ではなく <span class="math notranslate nohighlight">\(\{\vert+\rangle,\vert-\rangle\}\)</span> 基底でのパリティ検査を記述する点が異なります。
+この形のスタビライザー生成元は <em><span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元</em> と呼ばれます。今度は、パウリ行列 <span class="math notranslate nohighlight">\(Y\)</span> と <span class="math notranslate nohighlight">\(Z\)</span> は許されません。</p>
+<p>たとえば、7量子ビットのSteane符号の残りの3つのスタビライザー生成元を考えましょう。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccccc}
+X &amp; X &amp; X &amp; X &amp; \mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} \\[1mm]
+X &amp; X &amp; \mathbb{I} &amp; \mathbb{I} &amp; X &amp; X &amp; \mathbb{I} \\[1mm]
+X &amp; \mathbb{I} &amp; X &amp; \mathbb{I} &amp; X &amp; \mathbb{I} &amp; X
+\end{array}
+\end{split}\]</div>
+<p>これらは <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元と同じく <span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号からまったく同じパターンに従って得られますが、今度は <span class="math notranslate nohighlight">\(1\)</span> を <span class="math notranslate nohighlight">\(Z\)</span> ではなく <span class="math notranslate nohighlight">\(X\)</span> に置き換えています。
+これら3つのスタビライザー生成元だけから得られるのは、ここに示す16個の状態を含む符号です。これらの状態は、<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号の文字列に対応する標準基底状態にアダマール演算を適用することで得られます。
+（もちろん、この符号の符号空間はこれらの状態の線形結合も含みます。）</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{cccc}
+  \vert {+++++++} \rangle \quad &amp; \vert {--++++-} \rangle \quad &amp; \vert {-+-++-+} \rangle \quad &amp; \vert {+--++--} \rangle \\
+  \vert {+--+-++} \rangle \quad &amp; \vert {-+-+-+-} \rangle \quad &amp; \vert {--++--+} \rangle \quad &amp; \vert {++++---} \rangle \\
+  \vert {----+++} \rangle \quad &amp; \vert {++--++-} \rangle \quad &amp; \vert {+-+-+-+} \rangle \quad &amp; \vert {-++-+--} \rangle \\
+  \vert {-++--++} \rangle \quad &amp; \vert {+-+--+-} \rangle \quad &amp; \vert {++----+} \rangle \quad &amp; \vert {-------} \rangle
+\end{array}
+\end{split}\]</div>
+<p>これで、CSS符号を非常に簡単な言葉で定義できます。</p>
+<p><strong>“定義”</strong><br />
+CSS符号とは、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元だけを使って表すことのできるスタビライザー符号です。</p>
+<p>つまり、CSS符号とは、パウリ行列 <span class="math notranslate nohighlight">\(Y\)</span> がまったく現れず、かつ <span class="math notranslate nohighlight">\(X\)</span> と <span class="math notranslate nohighlight">\(Z\)</span> が決して <em>同じ</em> スタビライザー生成元に現れないようなスタビライザー生成元を持つスタビライザー符号です。</p>
+<p>はっきりさせておくと、この定義によれば、CSS符号とは <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元だけを選ぶことが <em>可能</em> な符号です。しかし、スタビライザー符号のスタビライザー生成元の選び方には自由度があることを念頭に置かなければなりません。
+したがって、一般にCSS符号のスタビライザー生成元には、（そうなる選び方が少なくとも1つあることに加えて）たまたま <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元でも <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元でもないような別の選び方も存在します。</p>
+<p><span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元の両方を含むCSS符号のごく単純な例を次に示します。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{cc}
+Z &amp; Z \\[1mm]
+X &amp; X
+\end{array}
+\end{split}\]</div>
+<p>1つ目のスタビライザー生成元は <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元で、2つ目は <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元なので、これがCSS符号であることは明らかです。
+もちろん、CSS符号は有効なスタビライザー符号でもなければなりません。つまり、スタビライザー生成元は互いに可換であり、極小な生成系をなし、少なくとも1つの量子状態ベクトルを固定しなければなりません。
+この符号の場合、これらの要件は簡単に確認できます。
+前のレッスンで述べたように、この符号の符号空間は、ベル状態 <span class="math notranslate nohighlight">\(\vert\phi^+\rangle\)</span> によって張られる1次元空間です。
+両方のスタビライザー生成元がこの状態を固定することは、次に示すeビットの2つの表し方を考え、これらのスタビライザー生成元を <span class="math notranslate nohighlight">\(\{\vert  0\rangle, \vert 1\rangle\}\)</span> 基底および
+<span class="math notranslate nohighlight">\(\{\vert  +\rangle, \vert -\rangle\}\)</span> 基底でのパリティ検査と解釈すれば明らかです。</p>
+<div class="math notranslate nohighlight">
+\[
+\vert\phi^+\rangle
+= \frac{\vert 0\rangle\vert 0\rangle + \vert 1\rangle\vert 1\rangle}{\sqrt{2}}
+= \frac{\vert +\rangle\vert +\rangle + \vert -\rangle\vert -\rangle}{\sqrt{2}}
+\]</div>
+<p>7量子ビットのSteane符号もCSS符号の一例です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccccc}
+Z &amp; Z &amp; Z &amp; Z &amp; \mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} \\[1mm]
+Z &amp; Z &amp; \mathbb{I} &amp; \mathbb{I} &amp; Z &amp; Z &amp; \mathbb{I} \\[1mm]
+Z &amp; \mathbb{I} &amp; Z &amp; \mathbb{I} &amp; Z &amp; \mathbb{I} &amp; Z \\[1mm]
+X &amp; X &amp; X &amp; X &amp; \mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} \\[1mm]
+X &amp; X &amp; \mathbb{I} &amp; \mathbb{I} &amp; X &amp; X &amp; \mathbb{I} \\[1mm]
+X &amp; \mathbb{I} &amp; X &amp; \mathbb{I} &amp; X &amp; \mathbb{I} &amp; X
+\end{array}
+\end{split}\]</div>
+<p>ここでは3つの <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元と3つの <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元があり、これが有効なスタビライザー符号であることはすでに確認しました。</p>
+<p>そして、9量子ビットのShor符号もその一例です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccccccc}
+Z &amp; Z &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; Z &amp; Z &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+Z &amp; Z &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; Z &amp; Z &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+Z &amp; Z &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} &amp;
+\mathbb{I} &amp; Z &amp; Z\\[1mm]
+X &amp; X &amp; X &amp; X &amp; X &amp; X &amp;
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}\\[1mm]
+\mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I}&amp;
+X &amp; X &amp; X &amp; X &amp; X &amp; X
+\end{array}
+\end{split}\]</div>
+<p>今回は、6つの <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元と、わずか2つの <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元があります。
+これで問題ありません。2種類の生成元の間に釣り合いや対称性がある必要はありません（実際にはしばしばありますが）。</p>
+<p>繰り返しになりますが、CSS符号が有効なスタビライザー符号であることは決定的に重要であり、特に、各 <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元は各 <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と可換でなければなりません。
+したがって、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元の集まりがすべて有効なCSS符号を定義するわけではありません。</p>
+</section>
+<section id="id6">
+<h2>エラーの検出と訂正<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>エラーの検出と訂正に関して、CSS符号は一般に9量子ビットのShor符号と似た特徴を持っています。それは、<span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーを完全に独立に検出・訂正できるということです。<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元はビット反転から守る符号を記述し、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元はそれとは独立に位相反転から守る符号を記述します。
+これがうまくいくのは、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元は <span class="math notranslate nohighlight">\(Z\)</span> エラーとも、訂正として適用される <span class="math notranslate nohighlight">\(Z\)</span> 演算とも必ず可換であるため、そのどちらにもまったく影響されないからです。<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と、それに対応するエラーおよび訂正についても同様です。</p>
+<p>例として、7量子ビットのSteane符号を考えましょう。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccccc}
+Z &amp; Z &amp; Z &amp; Z &amp; \mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} \\[1mm]
+Z &amp; Z &amp; \mathbb{I} &amp; \mathbb{I} &amp; Z &amp; Z &amp; \mathbb{I} \\[1mm]
+Z &amp; \mathbb{I} &amp; Z &amp; \mathbb{I} &amp; Z &amp; \mathbb{I} &amp; Z \\[1mm]
+X &amp; X &amp; X &amp; X &amp; \mathbb{I} &amp; \mathbb{I} &amp; \mathbb{I} \\[1mm]
+X &amp; X &amp; \mathbb{I} &amp; \mathbb{I} &amp; X &amp; X &amp; \mathbb{I} \\[1mm]
+X &amp; \mathbb{I} &amp; X &amp; \mathbb{I} &amp; X &amp; \mathbb{I} &amp; X
+\end{array}
+\end{split}\]</div>
+<p>この符号の基本的なアイデアはもう明らかでしょう。これは、ビット反転エラーに対する <span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号と、位相反転エラーに対する <span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号を合わせたものです。
+<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元が可換であるのは幸運なことかもしれません。もし可換でなければ、これは有効なスタビライザー符号にはならないからです。
+しかし実際には、同様の方法で使ったときに有効なスタビライザー符号を与える古典線形符号の例は数多く知られています。</p>
+<p>一般に、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元によって <span class="math notranslate nohighlight">\(j\)</span> 個までのビット反転エラーを訂正でき、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元によって <span class="math notranslate nohighlight">\(k\)</span> 個までの位相反転エラーを訂正できるCSS符号があるとします。
+たとえばSteane符号では、<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号が1つのビット反転を訂正できることから、<span class="math notranslate nohighlight">\(j = 1\)</span> かつ <span class="math notranslate nohighlight">\(k = 1\)</span> です。
+すると、エラーの離散化により、このCSS符号は <span class="math notranslate nohighlight">\(j\)</span> と <span class="math notranslate nohighlight">\(k\)</span> の <em>最小値</em> までの個数の量子ビット上の <em>任意のエラー</em> を訂正できることが従います。
+これは、シンドロームを測定すると、その個数の量子ビット上の任意のエラーは実質的に、<span class="math notranslate nohighlight">\(X\)</span> エラー、<span class="math notranslate nohighlight">\(Z\)</span> エラー、またはその両方のある組み合わせへと確率的に収縮し、そのうえで <span class="math notranslate nohighlight">\(X\)</span> エラーと <span class="math notranslate nohighlight">\(Z\)</span> エラーが独立に検出・訂正されるからです。</p>
+<p>まとめると、互いに可換な <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元を定義するという意味で両立する2つの古典線形符号（または1つの古典線形符号の2つのコピー）があれば、それらを組み合わせて得られるCSS符号は、今述べた意味でそれら2つの符号の誤り訂正の性質を受け継ぎます。</p>
+<p>ただし、代償もあることに注意してください。それは、2つの古典符号で符号化できるビットの数ほど多くの量子ビットを <em>符号化</em> することはできないということです。
+これは、CSS符号のスタビライザー生成元の総数が2つの古典線形符号のパリティ検査の数の <em>和</em> であり、スタビライザー生成元が1つ増えるごとに符号空間の次元が半分になるからです。
+たとえば、<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号はパリティ検査文字列が3つしかないので4個の古典ビットを符号化できますが、7量子ビットのSteane符号はスタビライザー生成元が6つあるので1個の量子ビットしか符号化しません。</p>
+</section>
+<section id="id7">
+<h2>CSS符号の符号空間<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>CSS符号に関するこの議論で最後に行うのは、これらの符号の <em>符号空間</em> を考えることです。
+これにより、2つの古典線形符号が、組み合わせてCSS符号を作れるという意味で両立するために満たすべき関係を、より詳しく調べる機会が得られます。</p>
+<p><span class="math notranslate nohighlight">\(n\)</span> 量子ビット上の任意のCSS符号を考え、<span class="math notranslate nohighlight">\(z_1, \ldots, z_s \in \Sigma^n\)</span> をこの符号の <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元に対応する <span class="math notranslate nohighlight">\(n\)</span> ビットのパリティ検査文字列とします。
+これは、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元だけによって記述される古典線形符号を <span class="math notranslate nohighlight">\(\mathcal{C}_Z\)</span> と名付けると、それが次の形をとることを意味します。</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{C}_Z = \bigl\{ u \in \Sigma^n \,:\, u \cdot z_1 = \cdots = u \cdot z_s = 0 \bigr\}
+\]</div>
+<p>言葉で言えば、古典線形符号 <span class="math notranslate nohighlight">\(\mathcal{C}_Z\)</span> は、パリティ検査文字列 <span class="math notranslate nohighlight">\(z_1, \ldots, z_s\)</span> のすべてとの2進ドット積がゼロになるすべての文字列を含みます。</p>
+<p>同様に、<span class="math notranslate nohighlight">\(x_1,\ldots,x_t\in\Sigma^n\)</span> を、この符号の <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元に対応する <span class="math notranslate nohighlight">\(n\)</span> ビットのパリティ検査文字列とします。
+すると、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元に対応する古典線形符号は次の形をとります。</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{C}_X = \bigl\{ u \in \Sigma^n \,:\, u \cdot x_1 = \cdots = u \cdot x_t = 0 \bigr\}
+\]</div>
+<p>したがって、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元だけでは、この符号に似ているものの、標準基底ではなく
+<span class="math notranslate nohighlight">\(\{\vert {+}\rangle,\vert {-}\rangle\}\)</span> 基底での符号が記述されます。</p>
+<p>ここで、同じ文字列の選び方 <span class="math notranslate nohighlight">\(z_1,\ldots,z_s\)</span> と <span class="math notranslate nohighlight">\(x_1,\ldots,x_t\)</span> から導かれるものの、これらの文字列をパリティ検査文字列ではなく <em>生成元</em> として扱う、2つの新しい古典線形符号を導入します。
+具体的には、次の2つの符号が得られます。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\mathcal{D}_Z &amp; =
+\bigl\{ \alpha_1 z_1 \oplus \cdots \oplus
+\alpha_s z_s \,:\, \alpha_1,\ldots,\alpha_s \in \{0,1\}
+\bigr\}\\[1mm]
+\mathcal{D}_X &amp; =
+\bigl\{ \alpha_1 x_1 \oplus \cdots \oplus
+\alpha_t x_t \,:\, \alpha_1,\ldots,\alpha_t \in \{0,1\}
+\bigr\}
+\end{aligned}
+\end{split}\]</div>
+<p>これらは先に定義した符号の <em>双対符号</em> と呼ばれます。
+<span class="math notranslate nohighlight">\(\mathcal{D}_Z\)</span> は <span class="math notranslate nohighlight">\(\mathcal{C}_Z\)</span> の双対符号であり、<span class="math notranslate nohighlight">\(\mathcal{D}_X\)</span> は <span class="math notranslate nohighlight">\(\mathcal{C}_X\)</span> の双対符号です。
+この時点では、なぜこれらの双対符号が重要なのかははっきりしないかもしれませんが、実はいくつもの理由で非常に重要であることがわかります。その中には、以下の段落で説明する2つの理由も含まれます。</p>
+<p>第一に、2つの古典線形符号 <span class="math notranslate nohighlight">\(\mathcal{C}_Z\)</span> と <span class="math notranslate nohighlight">\(\mathcal{C}_X\)</span> が、組にしてCSS符号を作れるという意味で両立するために満たすべき条件は、双対符号を参照することで簡単な言葉で記述できます。
+具体的には、<span class="math notranslate nohighlight">\(\mathcal{D}_Z\subseteq\mathcal{C}_X\)</span> が成り立つこと、あるいは同値なことですが、<span class="math notranslate nohighlight">\(\mathcal{D}_X\subseteq\mathcal{C}_Z\)</span> が成り立つことが必要です。
+言葉で言えば、双対符号 <span class="math notranslate nohighlight">\(\mathcal{D}_Z\)</span> は <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元に対応する文字列を含んでおり、それらが <span class="math notranslate nohighlight">\(\mathcal{C}_X\)</span> に含まれることは、これらの文字列のそれぞれと <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元に対応する文字列との2進ドット積がゼロであることと同値です。
+そしてこれは、各 <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元が各 <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と可換であることと同値です。
+あるいは、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元の役割を入れ替え、包含関係 <span class="math notranslate nohighlight">\(\mathcal{D}_X\subseteq\mathcal{C}_Z\)</span> から出発しても、同じ結論に到達できます。</p>
+<p>第二に、双対符号を参照することで、与えられたCSS符号の符号空間を簡単に記述できます。
+具体的には、符号空間は次の形のベクトルによって張られます。</p>
+<div class="math notranslate nohighlight">
+\[
+\vert u \oplus \mathcal{D}_X\rangle
+= \frac{1}{\sqrt{2^t}} \sum_{v\in\mathcal{D}_X} \vert u \oplus v\rangle \qquad \text{(for all $u\in\mathcal{C}_Z$)}
+\]</div>
+<p>言葉で言えば、これらのベクトルは、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元に対応する符号の双対符号 <span class="math notranslate nohighlight">\(\mathcal{D}_X\)</span> に含まれる文字列の一様な重ね合わせを、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元に対応する符号 <span class="math notranslate nohighlight">\(\mathcal{C}_Z\)</span> に含まれる文字列だけシフトした（言い換えれば、その文字列とビットごとのXORをとった）ものです。
+はっきりさせておくと、シフトの選び方（この式では文字列 <span class="math notranslate nohighlight">\(u\)</span> で表されています）が異なっても、同じベクトルになることがあります。
+したがって、これらの状態はすべてが異なるわけではありませんが、全体として符号空間全体を張ります。</p>
+<p>このようなベクトルが符号空間に含まれ、かつ符号空間を張る理由を直観的に説明しましょう。
+ある任意の <span class="math notranslate nohighlight">\(n\)</span> ビット文字列 <span class="math notranslate nohighlight">\(u\)</span> に対する <span class="math notranslate nohighlight">\(n\)</span> 量子ビットの標準基底状態 <span class="math notranslate nohighlight">\(\vert u\rangle\)</span> を考え、この状態を符号空間に <em>射影</em> するとします。
+つまり、このCSS符号の符号空間への射影を <span class="math notranslate nohighlight">\(\Pi\)</span> で表して、ベクトル <span class="math notranslate nohighlight">\(\Pi\vert u\rangle\)</span> を考えます。
+次の2つの場合があります。</p>
+<ul>
+<li><p>場合1：<span class="math notranslate nohighlight">\(u\in\mathcal{C}_Z\)</span>。
+このとき、このCSS符号の各 <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元は <span class="math notranslate nohighlight">\(\vert u\rangle\)</span> に自明に作用します。
+一方、<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元はそれぞれ、単に <span class="math notranslate nohighlight">\(\vert u\rangle\)</span> のいくつかのビットを反転させます。
+具体的には、<span class="math notranslate nohighlight">\(\mathcal{D}_X\)</span> の各生成元 <span class="math notranslate nohighlight">\(v\)</span> に対して、<span class="math notranslate nohighlight">\(v\)</span> に対応する <span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元は <span class="math notranslate nohighlight">\(\vert u\rangle\)</span> を <span class="math notranslate nohighlight">\(\vert u\oplus v\rangle\)</span> に変換します。
+射影 <span class="math notranslate nohighlight">\(\Pi\)</span> をスタビライザーの元にわたる <em>平均</em> として特徴づける（前のレッスンで見たように）ことで、次の式が得られます。</p>
+<div class="math notranslate nohighlight">
+\[
+  \Pi \vert u \rangle = \frac{1}{2^t} \sum_{v\in\mathcal{D}_{X}} \vert u \oplus v\rangle = \frac{1}{\sqrt{2^t}} \vert u \oplus \mathcal{D}_X\rangle.
+  \]</div>
+</li>
+<li><p>場合2：<span class="math notranslate nohighlight">\(u\notin\mathcal{C}_Z\)</span>。このとき、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元に対応するパリティ検査のうち少なくとも1つが失敗します。つまり、<span class="math notranslate nohighlight">\(\vert u\rangle\)</span> は <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元の少なくとも1つの <span class="math notranslate nohighlight">\(-1\)</span> 固有ベクトルでなければなりません。CSS符号の符号空間は、スタビライザー生成元の <span class="math notranslate nohighlight">\(+1\)</span> 固有空間の共通部分です。したがって、<span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元の少なくとも1つの <span class="math notranslate nohighlight">\(-1\)</span> 固有ベクトルである <span class="math notranslate nohighlight">\(\vert u\rangle\)</span> は、符号空間と直交します。</p>
+<div class="math notranslate nohighlight">
+\[
+  \Pi\vert u\rangle = 0.
+  \]</div>
+</li>
+</ul>
+<p>ここで、すべての <span class="math notranslate nohighlight">\(n\)</span> ビット文字列 <span class="math notranslate nohighlight">\(u\)</span> にわたって動かし、<span class="math notranslate nohighlight">\(\Pi\vert u\rangle = 0\)</span> となるものを捨て、残りを正規化すると、先に述べたベクトルが得られます。これにより、それらが符号空間を張ることが示されます。</p>
+<p><span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元の間の対称性を使って、似ているものの異なる方法で符号空間を記述することもできます。
+具体的には、符号空間は次の形のベクトルによって張られる空間です。</p>
+<div class="math notranslate nohighlight">
+\[
+H^{\otimes n} \vert u \oplus \mathcal{D}_Z\rangle
+= \frac{1}{\sqrt{2^s}} \sum_{v\in\mathcal{D}_Z}
+H^{\otimes n}\vert u \oplus v\rangle \qquad \text{(for $u\in\mathcal{C}_X$)}
+\]</div>
+<p>本質的には、<span class="math notranslate nohighlight">\(X\)</span> と <span class="math notranslate nohighlight">\(Z\)</span> が現れるすべての箇所でそれらを入れ替えています。ただし、標準基底と <span class="math notranslate nohighlight">\(\{\vert+\rangle,\vert-\rangle\}\)</span> 基底も入れ替える必要があり、そのためにアダマール演算が含まれています。</p>
+<p>例として、7量子ビットのSteane符号を考えましょう。
+<span class="math notranslate nohighlight">\(X\)</span> スタビライザー生成元と <span class="math notranslate nohighlight">\(Z\)</span> スタビライザー生成元のパリティ検査文字列はどちらも同じで、
+<span class="math notranslate nohighlight">\(1111000\)</span>、<span class="math notranslate nohighlight">\(1100110\)</span>、<span class="math notranslate nohighlight">\(1010101\)</span> です。
+したがって、符号 <span class="math notranslate nohighlight">\(\mathcal{C}_X\)</span> と <span class="math notranslate nohighlight">\(\mathcal{C}_Z\)</span> は同じであり、どちらも <span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号に等しくなります。</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{C}_X = \mathcal{C}_Z =
+\{0000000, 0000111, 0011001, 0011110, 0101010, 0101101, 0110011, 0110100, 1001011, 1001100, 1010010, 1010101, 1100001, 1100110, 1111000, 1111111\}
+\]</div>
+<p>したがって、双対符号 <span class="math notranslate nohighlight">\(\mathcal{D}_X\)</span> と <span class="math notranslate nohighlight">\(\mathcal{D}_Z\)</span> も同じです。
+生成元が3つあるので、8個の文字列が得られます。</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{D}_X = \mathcal{D}_Z =
+\{0000000, 0011110, 0101101, 0110011, 1001011, 1010101, 1100110, 1111000\}
+\]</div>
+<p>これらの文字列はすべて <span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号に含まれているので、CSS条件 <span class="math notranslate nohighlight">\(\mathcal{D}_Z \subseteq \mathcal{C}_X\)</span>、あるいは同値な <span class="math notranslate nohighlight">\(\mathcal{D}_X \subseteq \mathcal{C}_Z\)</span> が満たされています。</p>
+<p><span class="math notranslate nohighlight">\(\mathcal{D}_X\)</span> は <span class="math notranslate nohighlight">\(\mathcal{C}_Z\)</span> のすべての文字列のちょうど半分を含むので、<span class="math notranslate nohighlight">\(u\in\mathcal{C}_Z\)</span> を選んで得られる異なるベクトル <span class="math notranslate nohighlight">\(\vert u\oplus \mathcal{D}_X\rangle\)</span> は2つしかありません。
+7量子ビットのSteane符号の符号空間は2次元なので、これは予想どおりです。
+このようにして得られる2つの状態を使って、論理状態 <span class="math notranslate nohighlight">\(\vert 0\rangle\)</span> と <span class="math notranslate nohighlight">\(\vert 1\rangle\)</span> を次のように符号化できます。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\vert 0\rangle &amp; \mapsto
+\frac{
+  \vert 0000000\rangle + \vert 0011110\rangle + \vert 0101101\rangle + \vert 0110011\rangle + \vert 1001011\rangle + \vert 1010101\rangle + \vert 1100110\rangle + \vert 1111000\rangle
+}{\sqrt{8}}\\[4mm]
+\vert 1\rangle &amp; \mapsto
+\frac{
+  \vert 0000111\rangle + \vert 0011001\rangle + \vert 0101010\rangle + \vert 0110100\rangle + \vert 1001100\rangle + \vert 1010010\rangle + \vert 1100001\rangle + \vert 1111111\rangle
+}{\sqrt{8}}
+\end{aligned}
+\end{split}\]</div>
+<p>いつものように、この選び方が強制されているわけではなく、符号空間を使って量子ビットをどのように符号化するかは自由に選べます。
+ただし、この符号化は、前のレッスンで示した7量子ビットのSteane符号の符号化回路の例と整合しています。</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./courses/foundations-of-quantum-error-correction/quantum-code-constructions"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">古典線形符号</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">例：3ビット反復符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">例：<span class="math notranslate nohighlight">\([7,4,3]\)</span> ハミング符号</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">古典線形符号の記述</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">CSS符号の定義</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">エラーの検出と訂正</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">CSS符号の符号空間</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Quantum Tokyo
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright Quantum Tokyo 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

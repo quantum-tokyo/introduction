@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>反復符号の再考 &#8212; Quantum Tokyo</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited_ja';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Quantum Tokyo - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Quantum Tokyo - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../intro.html">
+                    Quantum Tokyo へようこそ
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">学習コンテンツ</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../get_started.html">Qiskit の始め方</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/basics/basics-of-quantum-information-ja.html">量子情報の基礎</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/general-formation-of-quantum-information/general-formation-of-quantum-information-ja.html">量子情報の一般的定式化</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/introduction/courses/utility-scale-quantum-computing/overview-ja.html">ユーティリティー・スケール量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../iqp_documents.html">IBM Quantum Plaform 教材 日本語訳</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://www.ibm.com/think/author/ryuki-tachibana">IBM Research Blog 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_ja.html">(旧) Qiskitテキストブック 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_textbook_new_ja.html">(旧)Qiskitテキストブック(Qiskitコース) 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qiskit_documents_ja.html">(旧) Qiskitドキュメント・チュートリアル 日本語版リンク集</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://quantum-tokyo.github.io/ibm-quantum-challenge-textbook/intro.html">IBM Quantum Challengeで学ぶ量子コンピューティング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../qgss_ja.html">Qiskit Global Summer School （Qiskit夏の学校） 資料 日本語版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quantum_tokyo_materials.html">Quantum Tokyo 過去イベント資料</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../events.html">Qiskitコミュニティー関連イベント案内</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools.html">その他： IBM Quantum の便利なツール</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/quantum-tokyo/introduction/issues/new?title=Issue%20on%20page%20%2Fcourses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited_ja.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/courses/foundations-of-quantum-error-correction/stabilizer-formalism/repetition-code-revisited_ja.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>反復符号の再考</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">反復符号のパウリオブザーバブル</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">エラーの検出</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">シンドローム</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>反復符号の再考<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>次に、3ビット反復符号をもう一度、今度はパウリ演算の言葉で表現して見直します。
+これが <em>スタビライザー符号</em> の最初の例となります。</p>
+<section id="id2">
+<h2>反復符号のパウリオブザーバブル<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>3ビット反復符号を量子ビットに適用するとき、与えられた量子ビットの状態ベクトル <span class="math notranslate nohighlight">\(\alpha\vert 0\rangle + \beta\vert 1\rangle\)</span> は次のように符号化されたことを思い出してください。</p>
+<div class="math notranslate nohighlight">
+\[
+\vert\psi\rangle = \alpha\vert 000\rangle + \beta\vert 111\rangle.
+\]</div>
+<p>この形の状態 <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> はどれも、量子ビットの状態の有効な3量子ビット符号化です。しかし、よくわからない状態が手元にある場合、次の2つの等式を確認することで、それが有効な符号化であることを検証できます。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+  (Z \otimes Z \otimes \mathbb{I}) \vert\psi\rangle &amp; = \vert\psi\rangle\\[1mm]
+  (\mathbb{I} \otimes Z \otimes Z) \vert\psi\rangle &amp; = \vert\psi\rangle
+\end{aligned}
+\end{split}\]</div>
+<p>1つ目の等式は、<span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> の左側の2つの量子ビットに <span class="math notranslate nohighlight">\(Z\)</span> 演算を適用しても何の効果もないこと、つまり <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> が <span class="math notranslate nohighlight">\(Z\otimes Z\otimes \mathbb{I}\)</span> の固有値 <span class="math notranslate nohighlight">\(1\)</span> の固有ベクトルであることを述べています。
+2つ目の等式も同様ですが、<span class="math notranslate nohighlight">\(Z\)</span> 演算が右側の2つの量子ビットに適用される点が異なります。
+考え方としては、<span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> を標準基底状態の線形結合とみなすと、1つ目の等式から、係数が0でないのは左側の2ビットのパリティが偶数である（同じことですが、2ビットが等しい）標準基底状態だけであることが導かれ、2つ目の等式から、係数が0でないのは右側の2ビットのパリティが偶数である標準基底状態だけであることが導かれます。</p>
+<p>同じことですが、2つのパウリ演算 <span class="math notranslate nohighlight">\(Z\otimes Z\otimes \mathbb{I}\)</span> と <span class="math notranslate nohighlight">\(\mathbb{I}\otimes Z\otimes Z\)</span> をオブザーバブルとみなし、前のセクションの最後で示した回路を使って両方を測定すると、固有値 <span class="math notranslate nohighlight">\(+1\)</span> に対応する測定結果が確実に得られます。<span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> は両方のオブザーバブルの固有値 <span class="math notranslate nohighlight">\(1\)</span> の固有ベクトルだからです。
+ところが、両方のオブザーバブルを独立に測定する（組み合わせた）回路の簡略版は、ここに示すように、3ビット反復符号のパリティ検査回路にほかなりません。</p>
+<p><img alt="3ビット反復符号のパリティ検査回路" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/stabilizer-formalism/3-bit-repetition-parity-checks.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>したがって、上の2つの等式から、パリティ検査回路は <span class="math notranslate nohighlight">\(00\)</span> を出力することがわかります。これは、エラーが検出されなかったことを示すシンドロームです。</p>
+<p>3量子ビットのパウリ演算 <span class="math notranslate nohighlight">\(Z\otimes Z\otimes \mathbb{I}\)</span> と <span class="math notranslate nohighlight">\(\mathbb{I}\otimes Z\otimes Z\)</span> はこの符号の <em>スタビライザー生成元</em> と呼ばれ、符号の <em>スタビライザー</em> とは、スタビライザー生成元によって生成される集合のことです。</p>
+<div class="math notranslate nohighlight">
+\[
+\langle Z\otimes Z\otimes \mathbb{I}, \mathbb{I}\otimes Z\otimes Z\rangle
+= \{
+  \mathbb{I}\otimes\mathbb{I}\otimes\mathbb{I},
+  Z\otimes Z\otimes\mathbb{I},
+  Z\otimes\mathbb{I}\otimes Z,
+  \mathbb{I}\otimes Z\otimes Z
+\}
+\]</div>
+<p>スタビライザーはこの符号に付随する根本的に重要な数学的対象であり、それが果たす役割についてはレッスンを進めながら説明します。
+ここでは、生成元とそれに対応するパリティ検査として別の選択をすることもできたことに注目しておきましょう。
+具体的には、選んだ生成元のどちらかの代わりに <span class="math notranslate nohighlight">\(Z\otimes\mathbb{I}\otimes Z\)</span> をとることができますが、その結果としてスタビライザーも符号そのものも変わりません。</p>
+</section>
+<section id="id3">
+<h2>エラーの検出<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>次に、3ビット反復符号におけるビット反転の検出を考えます。特に、関係するパウリ演算、すなわちスタビライザー生成元とエラーそのものの間の相互作用と関係に焦点を当てます。</p>
+<p>3ビット反復符号を使って量子ビットを符号化し、左端の量子ビットにビット反転エラーが起きたとします。
+これにより、状態 <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> は <span class="math notranslate nohighlight">\(X\)</span> 演算（すなわち <span class="math notranslate nohighlight">\(X\)</span> エラー）の作用に従って変換されます。</p>
+<div class="math notranslate nohighlight">
+\[
+\vert\psi\rangle \mapsto (X \otimes \mathbb{I} \otimes \mathbb{I}) \vert\psi\rangle
+\]</div>
+<p>このエラーは、前のレッスンで説明したように3ビット反復符号のパリティ検査を行うことで検出できます。これは、スタビライザー生成元 <span class="math notranslate nohighlight">\(Z\otimes Z\otimes \mathbb{I}\)</span> と <span class="math notranslate nohighlight">\(\mathbb{I}\otimes Z\otimes Z\)</span> をオブザーバブルとして非破壊的に測定することと等価です。</p>
+<p>まず1つ目のスタビライザー生成元から始めましょう。
+状態 <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> は左端の量子ビット上の <span class="math notranslate nohighlight">\(X\)</span> エラーの影響を受けており、目標は、このスタビライザー生成元をオブザーバブルとして測定したとき、その測定がこのエラーによってどのような影響を受けるかを理解することです。
+<span class="math notranslate nohighlight">\(X\)</span> と <span class="math notranslate nohighlight">\(Z\)</span> は反可換である一方、どの行列も単位行列とは可換なので、
+<span class="math notranslate nohighlight">\(Z\otimes Z\otimes \mathbb{I}\)</span> は <span class="math notranslate nohighlight">\(X\otimes\mathbb{I}\otimes\mathbb{I}\)</span> と反可換であることがわかります。
+一方、<span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> は量子ビットの有効な符号化なので、<span class="math notranslate nohighlight">\(Z\otimes Z\otimes \mathbb{I}\)</span> は <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> に自明に作用します。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+(Z \otimes Z \otimes \mathbb{I})(X \otimes \mathbb{I} \otimes \mathbb{I}) \vert\psi\rangle
+&amp; = -(X \otimes \mathbb{I} \otimes \mathbb{I})(Z \otimes Z \otimes \mathbb{I})\vert\psi\rangle \\
+&amp; = -(X \otimes \mathbb{I} \otimes \mathbb{I}) \vert\psi\rangle
+\end{aligned}
+\end{split}\]</div>
+<p>したがって、<span class="math notranslate nohighlight">\((X \otimes \mathbb{I} \otimes \mathbb{I}) \vert\psi\rangle\)</span> は <span class="math notranslate nohighlight">\(Z \otimes Z \otimes \mathbb{I}\)</span> の固有値 <span class="math notranslate nohighlight">\(-1\)</span> の固有ベクトルです。
+したがって、オブザーバブル <span class="math notranslate nohighlight">\(Z \otimes Z \otimes \mathbb{I}\)</span> に対応する測定を状態 <span class="math notranslate nohighlight">\((X \otimes \mathbb{I} \otimes \mathbb{I}) \vert\psi\rangle\)</span> に対して行うと、結果は確実に固有値 <span class="math notranslate nohighlight">\(-1\)</span> に対応するものになります。</p>
+<p>2つ目のスタビライザー生成元にも同様の推論を適用できますが、今度はエラーはスタビライザー生成元と反可換ではなく可換なので、この測定の結果は固有値 <span class="math notranslate nohighlight">\(+1\)</span> に対応するものになります。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+(\mathbb{I} \otimes Z \otimes Z)(X \otimes \mathbb{I} \otimes \mathbb{I}) \vert\psi\rangle
+&amp; = (X \otimes \mathbb{I} \otimes \mathbb{I})(\mathbb{I} \otimes Z \otimes Z)\vert\psi\rangle\\
+&amp; = (X \otimes \mathbb{I} \otimes \mathbb{I}) \vert\psi\rangle
+\end{aligned}
+\end{split}\]</div>
+<p>これらの等式を考えるとわかるのは、元の状態 <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> が何であっても、壊れた状態は両方のスタビライザー生成元の固有ベクトルであり、固有値が <span class="math notranslate nohighlight">\(+1\)</span> か <span class="math notranslate nohighlight">\(-1\)</span> かは、<em>エラー</em> が各スタビライザー生成元と可換か反可換かによって決まるということです。
+パウリ演算で表されるエラーについては、任意の2つのパウリ演算は可換か反可換のどちらかなので、常にどちらか一方になります。
+一方、実際の状態 <span class="math notranslate nohighlight">\(\vert\psi\rangle\)</span> は、スタビライザー生成元がこの状態に自明に作用するという事実を除けば、重要な役割を果たしません。</p>
+<p>このため、一般に、扱っている特定の符号化状態について気にする必要はまったくありません。
+重要なのは、エラーが各スタビライザー生成元と可換か反可換かということだけです。
+特に、この符号のこの特定のエラーに関して関係する等式は次のとおりです。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+(Z \otimes Z \otimes \mathbb{I})(X \otimes \mathbb{I} \otimes \mathbb{I})
+&amp; = -(X \otimes \mathbb{I} \otimes \mathbb{I})(Z \otimes Z \otimes \mathbb{I})\\[1mm]
+(\mathbb{I} \otimes Z \otimes Z)(X \otimes \mathbb{I} \otimes \mathbb{I})
+&amp; = (X \otimes \mathbb{I} \otimes \mathbb{I})(\mathbb{I} \otimes Z \otimes Z)
+\end{aligned}
+\end{split}\]</div>
+<p>以下は、スタビライザー生成元ごとに1行、エラーごとに1列をもつ表です。
+表の各成分は、エラーとスタビライザー生成元が可換か反可換かに応じて <span class="math notranslate nohighlight">\(+1\)</span> または <span class="math notranslate nohighlight">\(-1\)</span> になります。
+この表には、1つのビット反転に対応するエラーと、エラーがまったくない場合（単位行列とそれ自身との3回のテンソル積で表されます）の列だけが含まれています。
+他のエラーの列を追加することもできますが、ここではこれらのエラーだけに焦点を当てます。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{c|cccc}
+&amp; \mathbb{I}\otimes\mathbb{I} \otimes\mathbb{I} &amp; X \otimes \mathbb{I} \otimes \mathbb{I}
+&amp; \mathbb{I}\otimes X\otimes\mathbb{I} &amp; \mathbb{I} \otimes\mathbb{I} \otimes X \\ \hline
+Z\otimes Z\otimes\mathbb{I} &amp; +1 &amp; -1 &amp; -1 &amp; +1 \\
+\mathbb{I}\otimes Z\otimes Z &amp; +1 &amp; +1 &amp; -1 &amp; -1
+\end{array}
+\end{split}\]</div>
+<p>したがって、表の各エラーについて、対応する列は、そのエラーが任意の符号化を各スタビライザー生成元の固有値 <span class="math notranslate nohighlight">\(+1\)</span> または <span class="math notranslate nohighlight">\(-1\)</span> の固有ベクトルにどのように変換するかを示しています。
+同じことですが、各列は、パリティ検査から得られる <em>シンドローム</em> を表しています。パリティ検査は、スタビライザー生成元をオブザーバブルとして非破壊的に測定することと等価です。
+もちろん、表の成分は <span class="math notranslate nohighlight">\(0\)</span> と <span class="math notranslate nohighlight">\(1\)</span> ではなく <span class="math notranslate nohighlight">\(+1\)</span> と <span class="math notranslate nohighlight">\(-1\)</span> です。また、シンドロームは <span class="math notranslate nohighlight">\(+1\)</span> と <span class="math notranslate nohighlight">\(-1\)</span> を成分とする列ではなく2進文字列として考えるのが一般的です。しかし、<span class="math notranslate nohighlight">\(+1\)</span> と <span class="math notranslate nohighlight">\(-1\)</span> を成分とするこれらのベクトルをシンドロームとみなしても同じようにうまくいき、そうすればスタビライザー生成元の固有値と直接結びつけることができます。
+一般に、シンドロームは起きたエラーについて何らかのことを教えてくれます。そして、表に挙げた4つのエラーのうちいずれかが起きたことがわかっていれば、シンドロームはそれがどれであったかを示します。</p>
+</section>
+<section id="id4">
+<h2>シンドローム<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>3ビット反復符号の符号化は3量子ビットの状態なので、8次元の複素ベクトル空間内の単位ベクトルです。
+4つの取りうるシンドロームは、実質的にこの8次元空間を4つの2次元部分空間に分割します。各部分空間内の量子状態ベクトルは常に同じシンドロームを与えます。
+次の図は、2つのスタビライザー生成元によって8次元空間がどのように分割されるかを具体的に示しています。</p>
+<p><img alt="3ビット反復符号における部分空間の分割" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/stabilizer-formalism/stabilizer-generator-table.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>各スタビライザー生成元は、空間を等しい次元の2つの部分空間、すなわちそのオブザーバブルの固有値 <span class="math notranslate nohighlight">\(+1\)</span> の固有ベクトルの空間と固有値 <span class="math notranslate nohighlight">\(-1\)</span> の固有ベクトルの空間に分割します。
+例えば、<span class="math notranslate nohighlight">\(Z\otimes Z\otimes\mathbb{I}\)</span> の固有値 <span class="math notranslate nohighlight">\(+1\)</span> の固有ベクトルは、左側の2ビットのパリティが偶数である標準基底状態の線形結合であり、固有値 <span class="math notranslate nohighlight">\(-1\)</span> の固有ベクトルは、左側の2ビットのパリティが奇数である標準基底状態の線形結合です。
+もう一方のスタビライザー生成元についても状況は同様ですが、こちらでは左側の2ビットではなく右側の2ビットになります。</p>
+<p>これは非常に単純な符号なので、この場合、4つの取りうるシンドロームに対応する4つの2次元部分空間は簡単に記述できます。
+特に、シンドローム <span class="math notranslate nohighlight">\((+1,+1)\)</span> に対応する部分空間は <span class="math notranslate nohighlight">\(\vert 000\rangle\)</span> と <span class="math notranslate nohighlight">\(\vert 111\rangle\)</span> が張る空間であり、これは有効な符号化の空間（<em>符号空間</em> とも呼ばれます）です。一般に、各空間は対応するマスに示された標準基底によって張られます。</p>
+<p>シンドロームは、3量子ビットの <em>パウリ演算</em> 全体も、その演算が（エラーとして）どのシンドロームを引き起こすかに応じて、同じ大きさの4つの集まりに分割します。
+例えば、両方のスタビライザー生成元と可換な任意のパウリ演算はシンドローム <span class="math notranslate nohighlight">\((+1,+1)\)</span> を与えます。64個の3量子ビットのパウリ演算のうち、ちょうど16個がこの種類に属し（例えば <span class="math notranslate nohighlight">\(\mathbb{I}\otimes \mathbb{I}\otimes Z\)</span>、<span class="math notranslate nohighlight">\(Z\otimes Z\otimes Z\)</span>、<span class="math notranslate nohighlight">\(X\otimes X\otimes X\)</span> が含まれます）、他の3つのシンドロームについても同様です。</p>
+<p>これら2つの性質、すなわち、シンドロームが、符号化が存在する状態空間と、この空間上のすべてのパウリ演算の両方を、同じ大きさの集まりに分割するという性質は、次のセクションで正確に定義するスタビライザー符号について一般に成り立ちます。</p>
+<p>現時点では主に余談ですが、<em>両方の</em> スタビライザー生成元と可換なパウリ演算、同じことですがシンドローム <span class="math notranslate nohighlight">\((+1,+1)\)</span> を与えるパウリ演算のうち、<em>それ自身</em> はスタビライザーの元に比例しないものは、この符号では、符号化された量子ビット（つまり <em>論理</em> 量子ビット）に対する1量子ビットのパウリ演算とまったく同じように振る舞うことがわかります。
+例えば、<span class="math notranslate nohighlight">\(X\otimes X \otimes X\)</span> は両方のスタビライザー生成元と可換ですが、それ自身はスタビライザーのどの元にも比例しません。実際、この演算が符号化に及ぼす効果は、符号化されている論理量子ビットに <span class="math notranslate nohighlight">\(X\)</span> ゲートを作用させることと等価です。</p>
+<div class="math notranslate nohighlight">
+\[
+(X\otimes X \otimes X)(\alpha \vert 000\rangle + \beta \vert 111\rangle) =
+\alpha \vert 111\rangle + \beta \vert 000\rangle
+\]</div>
+<p>繰り返しになりますが、これはすべてのスタビライザー符号に一般化される現象です。</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./courses/foundations-of-quantum-error-correction/stabilizer-formalism"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">反復符号のパウリオブザーバブル</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">エラーの検出</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">シンドローム</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Quantum Tokyo
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright Quantum Tokyo 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
