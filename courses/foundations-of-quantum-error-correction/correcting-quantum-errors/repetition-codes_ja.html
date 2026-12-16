@@ -495,7 +495,6 @@ a b c \mapsto \operatorname{majority}(a,b,c)
 この場合でもエラーの可能性は残りますが、符号によってその可能性は <em>低下</em> します。
 （一方、<span class="math notranslate nohighlight">\(p\)</span> の値が2分の1より <em>大きい</em> 場合は、符号によって受信者が誤ったビットを受け取る可能性が実際には <em>高まります</em>。）</p>
 <p><img alt="二元対称通信路における3ビット反復符号のエラー確率のグラフ" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/binary-symmetric-error.svg?dpl=0-1-1564-441682db9945" /></p>
-<p>{/* cspell:ignore mapsto */}</p>
 </section>
 </section>
 <section id="id4">
@@ -618,8 +617,8 @@ a b c \mapsto \operatorname{majority}(a,b,c)
 <p>言葉で言えば、先ほどの回路の上の3つの量子ビットに、最初と最後の両方でアダマールゲートを置くだけです。
 考え方としては、最初の3つのアダマールゲートが <span class="math notranslate nohighlight">\(\vert + \rangle\)</span> 状態と <span class="math notranslate nohighlight">\(\vert - \rangle\)</span> 状態を <span class="math notranslate nohighlight">\(\vert 0\rangle\)</span> 状態と <span class="math notranslate nohighlight">\(\vert 1\rangle\)</span> 状態に戻し、先ほどと同じパリティ検査が行われ、そのあと2層目のアダマールゲートが状態を <span class="math notranslate nohighlight">\(\vert + \rangle\)</span> 状態と <span class="math notranslate nohighlight">\(\vert - \rangle\)</span> 状態に戻すことで、符号化が復元されるというものです。
 今後の参考のために、この位相反転検出回路は次のように簡略化できることを確認しておきましょう。</p>
-<p><img alt="簡略化した位相エラー検出回路" src="learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/simplified-phase-error-detect.svg" /></p>
-<p>ビット反転の検査と比べて、CNOTにおけるアンシラの役割が入れ替わっていることに注意してください。これは、<a class="reference external" href="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/simplified-phase-error-detect.svg?dpl=0-1-1564-441682db9945">量子アルゴリズムの基礎</a>のコースで説明した位相キックバックの現象に関係しています。</p>
+<p><img alt="簡略化した位相エラー検出回路" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/simplified-phase-error-detect.svg?dpl=0-1-1564-441682db9945" /></p>
+<p>ビット反転の検査と比べて、CNOTにおけるアンシラの役割が入れ替わっていることに注意してください。これは、<a class="reference external" href="https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm#further-remarks-on-the-phase-kickback">量子アルゴリズムの基礎</a>のコースで説明した位相キックバックの現象に関係しています。</p>
 <p>次の4つの回路図は、符号化ステップとエラー検出ステップを含む3ビット反復符号の修正版が、高々1つの位相反転エラーが起きたときにどのように機能するかを示しています。
 その振る舞いは、ビット反転に対する通常の3ビット反復符号と同様です。</p>
 <p><img alt="修正版3ビット反復符号による位相反転エラーの検出（エラーなし）" src="https://quantum.cloud.ibm.com/learning/images/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/phase-error-none.svg?dpl=0-1-1564-441682db9945" /></p>
