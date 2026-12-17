@@ -70,13 +70,4 @@ Classroom Account の所有者は、[Analytics](https://quantum.cloud.ibm.com/an
 
 有効期限が近づいている Classroom Account を更新するには、こちらの[更新フォーム](https://ibm.biz/account-renewal)を使用して新しいフィーチャー・コードを申請してください。
 
-## 次のステップ
 
-<Admonition type="tip" title="推奨事項">
-IBM Quantum Platform の使用方法の詳細については、学生に[ドキュメント](/docs/guides)を参照するよう案内してください。よく参照されるトピックには、以下のものがあります。
-- [バックエンドの詳細の表示](/docs/ibm-quantum-compute/qpu-information)
-- [ジョブ実行時間の最小化](/docs/ibm-quantum-compute/minimize-time)
-- [ジョブ・タグによる整理と検索](/docs/ibm-quantum-compute/add-job-tags)
-- [ジョブ結果の取得と保存](/docs/ibm-quantum-compute/save-jobs)
-- [ジョブのモニターまたはキャンセル](/docs/ibm-quantum-compute/monitor-job)
-</Admonition>
